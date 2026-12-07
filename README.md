@@ -44,7 +44,7 @@ All bundled binaries are cross-compiled for `arm-hisiv300-linux` (ARMv5te, uClib
 ---
 ## What's Fixed
 
-Shell and CGI bug fixes carried in this fork (see the [v1.2.0 release notes](https://github.com/Temporalwar/yi-hack-v5-updated/releases/tag/v1.2.0) for the full changelog):
+Shell and CGI bug fixes carried in this fork (see the [v1.4.0 release notes](https://github.com/Temporalwar/yi-hack-v5-updated/releases/tag/v1.4.0) for the full changelog):
 
 * **Cron overwrite bugs** — several scripts used `>` (overwrite) instead of `>>` when writing crontab entries, so only the last entry survived. Fixed in `system.sh` and `mqtt_advertise/startup.sh`.
 * **RTSP watchdog** — `wd_rtsp.sh` used the wrong port variable, so locked-stream recovery never triggered. Fixed.
@@ -54,6 +54,19 @@ Shell and CGI bug fixes carried in this fork (see the [v1.2.0 release notes](htt
 * **MQTT Home Assistant** — fixed an undefined config variable, a wrong QOS key, and a `grep` anchoring bug that broke config matching.
 * **`check_conf.sh`** — aligned the `ONVIF_WSDD` default to `no` to match `system.conf`.
 
+### Synced with upstream 0.4.3
+
+As of v1.4.0 the scripts, CGI files and default configs track upstream `alienatedsec/yi-hack-v5` **0.4.3**, with this fork's hardening re-applied on top. Notable upstream fixes now included:
+
+* **Boot-time `/lib` symlinks** (`system.sh`) — `libpthread`, `librt` and `libdl` are linked into `/lib` on every boot, so `ipc_cmd` works from dropbear shells, cron and CGI. Without them every web-UI setting button silently did nothing.
+* **RTSP watchdog** (`wd_rtsp.sh`) — reads process, socket and CPU state from `/proc` instead of `top`/`netstat`.
+* **Crontab write** (`system.sh`) — user crontab and free-space entries are written in one pass so they no longer clobber each other.
+* **MQTT** — `mqttv4` and its watchdog only run when `MQTT=yes`.
+* **ONVIF** — stable, configurable ONVIF/WS-Discovery UID (`ONVIF_UID`).
+* **Web UI backend** — camera settings persist to `camera.conf` (`camera_settings.sh`); firmware package upload and install (`fw_upgrade.sh`, `upload.sh`) with a baseline-version check.
+
+> **These scripts expect the 0.4.3 base install.** Several of the fixes above call binaries that ship in the base package (`ipc_cmd`, `mqttv4`, `wsd_simple_server`, `rRTSPServer`). Install the upstream 0.4.3 baseline first (Deploy step 1), then extract this package over it.
+
 ### Default config templates
 
 `etc/camera.conf` ships with the AI/detection keys present and enabled (`MOTION_DETECTION`, `AI_HUMAN_DETECTION`, `AI_VEHICLE_DETECTION`, `AI_ANIMAL_DETECTION`, `FACE_DETECTION`, `MOTION_TRACKING`, `CRUISE`).
@@ -62,13 +75,15 @@ Shell and CGI bug fixes carried in this fork (see the [v1.2.0 release notes](htt
 
 ## Deploy to Camera
 
-1. Set up your MicroSD card (FAT32) with the base `yi-hack-v5` files per the upstream installation instructions.
+1. Set up your MicroSD card (FAT32) with the base `yi-hack-v5` files from the upstream **[0.4.3 baseline release](https://github.com/alienatedsec/yi-hack-v5/releases/tag/0.4.3)**, following the upstream installation instructions. Older base installs are not supported by v1.4.0 and later.
 2. Download **`yi-hack-v5-updated.tar.gz`** from the [Latest Releases](https://github.com/Temporalwar/yi-hack-v5-updated/releases).
 3. Extract it over your existing `yi-hack-v5` SD-card folder:
    ```bash
    tar -xzf yi-hack-v5-updated.tar.gz -C /path/to/sdcard/
    ```
 4. Insert the card and power on the camera. Do not remove power until it fully reboots.
+
+> **Note:** installing a firmware package from the web UI's Service/Update page flashes the *upstream* baseline and replaces the files in `yi-hack-v5/`. Re-extract this package over the card afterwards to restore the hardened scripts and binaries.
 5. (Recommended) Harden permissions on your config files after first boot:
    ```bash
    chmod 600 /tmp/sd/yi-hack-v5/etc/system.conf
