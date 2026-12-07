@@ -29,24 +29,24 @@ Download **`yi-hack-v5-updated.tar.gz`** from the **Assets** section of the newe
 
 ## Updated Packages
 
-All bundled binaries are cross-compiled for `arm-hisiv300-linux` (ARMv5te, uClibc). Versions are chosen as the **newest release that builds reliably** for this toolchain.
+All bundled binaries are cross-compiled for `arm-hisiv300-linux` (ARMv5te, uClibc). Versions are the **newest releases verified to build** for this toolchain (last checked December 2026).
 
 | Package | Updated to | Why this version |
 | :--- | :--- | :--- |
-| **OpenSSL** | **3.5.7 (LTS)** | Replaces EOL 1.1.x. Moved from the 3.3.x branch (upstream support ended April 2026) to the 3.5 LTS branch, supported until April 2030. Includes all fixes from 3.3.7 (CVE-2026-28387/28388/28389/28390, CVE-2026-31790) plus the 3.5.7 fixes: CVE-2026-45447, CVE-2026-34182, CVE-2026-34183, CVE-2026-42764, and others. |
-| **curl** | **8.21.0** | Replaces an old development snapshot. 8.21.0 fixed 18 CVEs in a single release (curl's largest security release to date), including CVE-2026-8932, a 25-year-old mTLS connection-reuse flaw. |
-| **dropbear** | **2025.89** | Replaces the 2018-era build. Patches CVE-2025-14282 — in multi-user mode the SSH server performed socket forwardings as root before dropping to the logged-in user (fixed in 2025.88). |
+| **OpenSSL** | **3.5.10 (LTS)** | Replaces EOL 1.1.x. Moved from the 3.3.x branch (upstream support ended April 2026) to the 3.5 LTS branch, supported until April 2030. Includes the 3.5.7 fixes (CVE-2026-45447, a High-severity use-after-free in `PKCS7_verify()`; CVE-2026-34182, CVE-2026-34183, CVE-2026-42764), the 3.5.8 fixes (three Moderate), a High-severity fix in 3.5.9 (CVE-2026-84782), and the Low-severity fixes in 3.5.10. |
+| **curl** | **8.23.0** | Replaces an old development snapshot. The newest release when last checked; curl's vulnerability list showed no published CVEs affecting it, versus 33 affecting 8.21.0. Includes the fix for CVE-2026-8932 (Low severity: libcurl could reuse a connection after client-certificate options changed; present since curl 7.7). |
+| **dropbear** | **2026.94** | Replaces the 2018-era build. Fixes CVE-2025-14282 (in multi-user mode, Unix-socket forwardings ran as root; fixed in 2025.89) and includes the later security and bugfix releases 2026.90 to 2026.94, among them an out-of-bounds read fix in login-record handling (2026.93). |
 | **cJSON** | **1.7.18** | Lightweight JSON library used by the firmware tooling. |
 | **mosquitto** | **1.6.15** | Pinned to the **pure-C 1.6.x line**. Mosquitto 2.x failed to link against uClibc and has a heavier footprint; 1.6.15 links cleanly with `WITH_MEMORY_TRACKING=no` and keeps memory use low on the camera. |
-| **pure-ftpd** | **1.0.54** | Current stable; multiple hardening fixes over the original bundled build. |
+| **pure-ftpd** | **1.0.54** | Current stable release. |
 | **libfuse3** | **3.16.2** | Last version verified to build in this image. 3.18.x has not been tested since the build image moved to Meson 0.60 or newer, so it may now build; that is an open follow-up. |
 
-> CVE references verified against the MITRE CVE database; each listed CVE is fixed in the pinned version or earlier. The project originally targeted Mosquitto 2.x and a newer libfuse, but those versions do not cross-compile cleanly for ARMv5te/uClibc with the current toolchain — the pinned versions above are the modern, working compromise.
+> CVE IDs and fixed versions were checked against the vendors' own advisories (OpenSSL, curl, and the Debian security tracker for Dropbear) in December 2026. Re-check them before each release. Mosquitto 2.x did not cross-compile cleanly for ARMv5te/uClibc in earlier attempts, so mosquitto stays on the final 1.6.x release; the other pins are the newest versions confirmed to build.
 
 ---
 ## What's Fixed
 
-Shell and CGI bug fixes carried in this fork (see the [v1.4.0 release notes](https://github.com/Temporalwar/yi-hack-v5-updated/releases/tag/v1.4.0) for the full changelog):
+Shell and CGI bug fixes carried in this fork (see the [v1.4.1 release notes](https://github.com/Temporalwar/yi-hack-v5-updated/releases/tag/v1.4.1) for the full changelog):
 
 * **Cron overwrite bugs** — several scripts used `>` (overwrite) instead of `>>` when writing crontab entries, so only the last entry survived. Fixed in `system.sh` and `mqtt_advertise/startup.sh`.
 * **RTSP watchdog** — `wd_rtsp.sh` used the wrong port variable, so locked-stream recovery never triggered. Fixed.
