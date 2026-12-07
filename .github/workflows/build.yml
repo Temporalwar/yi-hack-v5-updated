@@ -129,8 +129,12 @@ jobs:
         with:
           tag_name: latest
           name: Latest Build
-          body: Automated build of yi-hack-v5-updated. Extract the contents to your SD card.
+          body: Rolling build of the current master branch, rebuilt on every push. For a tested, versioned package use the newest vX.Y.Z release instead.
           files: yi-hack-v5-updated.tar.gz
-          make_latest: true
+          # Keep this rolling release out of GitHub's "latest release" slot. The
+          # camera's check_update.sh reads /releases/latest and expects a version
+          # tag (vX.Y.Z); the tag name "latest" cannot be parsed as a version.
+          prerelease: true
+          make_latest: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
