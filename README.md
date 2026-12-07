@@ -21,7 +21,9 @@ Releases are built automatically via GitHub Actions and published as ready-to-de
 
 **[→ Latest Releases](https://github.com/Temporalwar/yi-hack-v5-updated/releases)**
 
-Download **`yi-hack-v5-updated.tar.gz`** from the `latest` release assets. This rolling release is rebuilt and republished automatically on every push to `master`.
+Download **`yi-hack-v5-updated.tar.gz`** from the **Assets** section of the newest versioned release (for example **v1.4.0**). A rolling build tagged `latest` is also rebuilt and republished on every push to `master`; use it only if you want unreleased changes.
+
+> **Requires the upstream 0.4.3 base install on the SD card.** See [Deploy to Camera](#deploy-to-camera).
 
 ---
 
@@ -37,7 +39,7 @@ All bundled binaries are cross-compiled for `arm-hisiv300-linux` (ARMv5te, uClib
 | **cJSON** | **1.7.18** | Lightweight JSON library used by the firmware tooling. |
 | **mosquitto** | **1.6.15** | Pinned to the **pure-C 1.6.x line**. Mosquitto 2.x failed to link against uClibc and has a heavier footprint; 1.6.15 links cleanly with `WITH_MEMORY_TRACKING=no` and keeps memory use low on the camera. |
 | **pure-ftpd** | **1.0.54** | Current stable; multiple hardening fixes over the original bundled build. |
-| **libfuse3** | **3.16.2** | Highest libfuse that builds with the Meson 0.51.x-era toolchain in the build image; libfuse 3.18.x requires a newer Meson than this cross-environment supports. |
+| **libfuse3** | **3.16.2** | Last version verified to build in this image. 3.18.x has not been tested since the build image moved to Meson 0.60 or newer, so it may now build; that is an open follow-up. |
 
 > CVE references verified against the MITRE CVE database; each listed CVE is fixed in the pinned version or earlier. The project originally targeted Mosquitto 2.x and a newer libfuse, but those versions do not cross-compile cleanly for ARMv5te/uClibc with the current toolchain — the pinned versions above are the modern, working compromise.
 
@@ -53,6 +55,9 @@ Shell and CGI bug fixes carried in this fork (see the [v1.4.0 release notes](htt
 * **CGI guards** — fixed broken variable assignments (`DIR = "none"` → `DIR="none"`) in the event-deletion scripts.
 * **MQTT Home Assistant** — fixed an undefined config variable, a wrong QOS key, and a `grep` anchoring bug that broke config matching.
 * **`check_conf.sh`** — aligned the `ONVIF_WSDD` default to `no` to match `system.conf`.
+* **Update checker** — `check_update.sh` now queries this repository's releases (it was checking the upstream project) and verifies TLS certificates instead of running `wget --no-check-certificate`.
+* **CGI input validation** — record-directory names are checked against an allowlist, and the event-deletion scripts now also reject backticks, pipes, redirects, `&` and `/`. The missing `validateDT()` helper was added (timelapse settings were being rejected), and broken `if ! $(validateX ...)` calls were replaced with direct status checks. This also fixed snapshot-to-file and `record.sh` time validation, which silently never worked.
+* **Build checks** — ShellCheck runs on every push and blocks the build if it finds problems.
 
 ### Synced with upstream 0.4.3
 
