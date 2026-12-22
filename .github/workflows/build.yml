@@ -38,8 +38,8 @@ jobs:
             -e SC2148 -e SC2169 -e SC2187 -e SC3010 -e SC3014 -e SC3036 \
             -e SC3037 -e SC3043 -e SC3045 -e SC3057 -e SC3060"
 
-          echo "=== Linting script/ and www/cgi-bin/ ==="
-          find script/ www/cgi-bin/ -name "*.sh" -print0 \
+          echo "=== Linting package.sh, script/, web/ and www/cgi-bin/ ==="
+          find package.sh script/ web/ www/cgi-bin/ -name "*.sh" -print0 \
             | xargs -0 shellcheck -S warning $EXCLUDES 2>&1 | tee lint-results.txt
 
           # xargs returns nonzero if shellcheck found issues; tee masks it,
@@ -107,14 +107,9 @@ jobs:
 
       - name: Package firmware
         run: |
-          mkdir -p ${{ github.workspace }}/release_package
-          rsync -av --exclude='.git' --exclude='.github' --exclude='release_package' \
-            --exclude='build' --exclude='staging' --exclude='downloads' \
-            . ${{ github.workspace }}/release_package/
-          cp -r output/. ${{ github.workspace }}/release_package/yi-hack-v5/bin/ 2>/dev/null || true
-          tar -czf yi-hack-v5-updated.tar.gz -C ${{ github.workspace }}/release_package .
+          ./package.sh yi-hack-v5-updated.tar.gz
           echo "=== Package contents ==="
-          ls -lh yi-hack-v5-updated.tar.gz
+          tar -tzvf yi-hack-v5-updated.tar.gz
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v5

@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# 0.4.1
+# 1.5.0
 
 YI_HACK_PREFIX="/tmp/sd/yi-hack-v5"
 ACTION="none"
@@ -23,20 +23,54 @@ if [ $ACTION == "scan" ]; then
 # Set content type header
 printf "Content-type: application/json\r\n\r\n"
 
-# Start JSON response
-printf "{\"wifi\":["
-
-# Scan for WiFi networks and extract ESSIDs
-iwlist wlan0 scan | grep "ESSID:" | cut -d '"' -f 2 | while read -r ESSID; do
-    # Check if ESSID is not empty
-    if [ -n "$ESSID" ]; then
-        # Print ESSID in JSON format
-        printf "\"$ESSID\","
-    fi
-done
-
-# Complete JSON response and remove trailing comma
-printf "\"\"]}\n"
+# One entry per access point: name, band ("2.4", "5", "6" or "") and signal
+# in percent. iwlist reports either a frequency or only a channel, depending
+# on the Wi-Fi driver. It writes unusual bytes in names as \xNN; the
+# backslash is escaped here for JSON and the page decodes the name.
+iwlist wlan0 scan 2>/dev/null | awk '
+function flush() {
+    if (name != "") {
+        gsub(/\\/, "\\\\", name)
+        gsub(/"/, "\\\"", name)
+        printf "%s{\"name\":\"%s\",\"band\":\"%s\",\"signal\":\"%s\"}", sep, name, band, signal
+        sep = ","
+    }
+    name = ""; band = ""; signal = ""
+}
+function band_of(ghz) {
+    if (ghz >= 2.4 && ghz < 2.5) return "2.4"
+    if (ghz >= 4.9 && ghz < 5.925) return "5"
+    if (ghz >= 5.925 && ghz < 7.2) return "6"
+    return ""
+}
+BEGIN { printf "{\"networks\":[" }
+/Cell [0-9]+ - Address/ { flush() }
+/ESSID:"/ {
+    name = $0
+    sub(/^.*ESSID:"/, "", name)
+    sub(/"[^"]*$/, "", name)
+    next
+}
+/Frequency[:=]/ {
+    f = $0
+    sub(/^.*Frequency[:=]/, "", f)
+    band = band_of(f + 0)
+}
+/Channel[: ]/ && band == "" {
+    c = $0
+    sub(/^.*Channel[: ]/, "", c)
+    c = c + 0
+    if (c >= 1 && c <= 14) band = "2.4"
+    else if (c >= 32) band = "5"
+}
+/Quality[:=]/ {
+    q = $0
+    sub(/^.*Quality[:=]/, "", q)
+    split(q, part, "/")
+    if (part[2] + 0 > 0) signal = int(part[1] * 100 / part[2])
+}
+END { flush(); print "]}" }
+'
 
 elif [ $ACTION == "save" ]; then
 

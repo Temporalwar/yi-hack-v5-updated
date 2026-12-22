@@ -1,0 +1,18 @@
+<header class="page-head"><div><h1>Maintenance</h1><p>Restart, back up and update the camera.</p></div></header>
+<section class="group"><div class="group-head"><h2>Restart</h2></div><div class="panel">
+<div class="field is-toggle"><div class="field-text"><p id="reboot-status" role="status">Camera is online.</p></div><button type="button" class="btn" id="button-reboot">Restart camera</button></div>
+</div></section>
+<section class="group"><div class="group-head"><h2>Settings backup</h2></div><div class="panel">
+<div class="field is-toggle"><div class="field-text"><strong>Download settings</strong><p class="hint">The file includes your passwords. Keep it private.</p><p class="result" id="save-result" role="status"></p></div><button type="button" class="btn" id="button-save">Download</button></div>
+<div class="field is-toggle"><div class="field-text"><label for="button-file">Restore settings</label><input type="file" id="button-file"/><p class="result" id="text-load" role="status"></p></div><button type="button" class="btn" id="button-load">Restore</button></div>
+<div class="field is-toggle"><div class="field-text"><strong>Reset to defaults</strong><p class="hint">Replaces your settings with the yi-hack-v5 defaults.</p><p class="result" id="reset-status" role="status"></p></div><button type="button" class="btn danger" id="button-reset">Reset settings</button></div>
+</div></section>
+<section class="group"><div class="group-head"><h2>Hardened package</h2><p>This camera runs yi-hack-v5-updated. New versions are installed by copying the package to the SD card.</p></div><div class="panel">
+<div class="field is-toggle"><div class="field-text"><strong>Installed version <span id="fork-version">-</span></strong><p class="hint" id="fork-update"></p></div><a class="btn" target="_blank" rel="noopener" href="https://github.com/Temporalwar/yi-hack-v5-updated/releases">View releases</a></div>
+</div></section>
+<section class="group"><div class="group-head"><h2>Upstream firmware</h2><p>These install the original yi-hack-v5 project. They replace this site and the hardened scripts, so copy the yi-hack-v5-updated package to the SD card again afterwards.</p></div><div class="panel">
+<div class="field is-toggle"><div class="field-text"><strong>Upstream release</strong><p class="hint" id="fw-status" role="status">Checking...</p></div><button type="button" class="btn danger" id="button-upgrade" disabled>Install release</button></div>
+<div class="field is-toggle"><div class="field-text"><strong>Upstream pre-release</strong><p class="hint" id="prefw-status" role="status">Checking...</p></div><button type="button" class="btn danger" id="button-preupgrade" disabled>Install pre-release</button></div>
+<div class="field"><div class="field-text"><label for="file-fwpkg">Install from a file</label><p class="hint">An upstream .tgz package such as yi_dome_0.4.3b.tgz. The camera backs up its settings, installs the package and restarts. On a FAT32 card it also updates the baseline.</p><p class="result" id="fwpkg-status" role="status"></p></div><div class="control"><input type="file" id="file-fwpkg" accept=".tgz"/><div class="btns" style="margin-top:10px"><button type="button" class="btn" id="button-fwpkg-upload">Upload</button><button type="button" class="btn danger" id="button-fwpkg-install" disabled>Install</button></div></div></div>
+<div class="field is-toggle"><div class="field-text"><strong>Flash home and rootfs images</strong><p class="hint">The older v4 method.</p></div><a class="btn" href="?page=update">Open</a></div>
+</div></section>

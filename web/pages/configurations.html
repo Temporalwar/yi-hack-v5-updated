@@ -1,0 +1,77 @@
+<header class="page-head"><div><h1>System</h1><p>Services, streaming, sign-in and network identity.</p></div><p id="loading-status" class="loading" role="status"></p></header>
+<section class="group">
+<div class="group-head"><h2>General</h2></div>
+<div class="panel configs-switch">
+<div class="field"><div class="field-text"><label for="HOSTNAME">Hostname</label><p class="hint" id="HOSTNAME-hint">Name on the network. Leave empty to generate one.</p></div><div class="control"><input type="text" id="HOSTNAME" data-key="HOSTNAME" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="HOSTNAME-hint"/></div></div>
+<div class="field"><div class="field-text"><label for="TIMEZONE">Timezone</label><p class="hint" id="TIMEZONE-hint"><a href="?page=tz">Find your timezone</a></p></div><div class="control"><input type="text" id="TIMEZONE" data-key="TIMEZONE" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="TIMEZONE-hint"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="DISABLE_CLOUD">Disable cloud</label><p class="hint" id="DISABLE_CLOUD-hint">Turns off the Yi app and all cloud features.</p></div><div class="control"><input type="checkbox" role="switch" class="switch" id="DISABLE_CLOUD" data-key="DISABLE_CLOUD" aria-describedby="DISABLE_CLOUD-hint"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="REC_WITHOUT_CLOUD">Record without the cloud</label><p class="hint" id="REC_WITHOUT_CLOUD-hint">Keeps recording to the SD card. Applies only when the cloud is disabled.</p></div><div class="control"><input type="checkbox" role="switch" class="switch" id="REC_WITHOUT_CLOUD" data-key="REC_WITHOUT_CLOUD" aria-describedby="REC_WITHOUT_CLOUD-hint"/></div></div>
+</div>
+</section>
+<section class="group">
+<div class="group-head"><h2>Video streaming</h2></div>
+<div class="panel configs-switch">
+<div class="field is-toggle"><div class="field-text"><label for="RTSP">RTSP server</label><p class="hint" id="RTSP-hint">Streams video to an NVR, Home Assistant or VLC.</p></div><div class="control"><input type="checkbox" role="switch" class="switch" id="RTSP" data-key="RTSP" aria-describedby="RTSP-hint"/></div></div>
+<div class="field"><div class="field-text"><label for="RTSP_STREAM">Stream quality</label></div><div class="control"><select id="RTSP_STREAM" data-key="RTSP_STREAM"><option value="high">High</option><option value="low">Low</option><option value="both">Both</option></select></div></div>
+<div class="field"><div class="field-text"><label for="RTSP_AUDIO">Stream audio</label><p class="hint" id="RTSP_AUDIO-hint">Experimental.</p></div><div class="control"><select id="RTSP_AUDIO" data-key="RTSP_AUDIO" aria-describedby="RTSP_AUDIO-hint"><option value="no">Disabled (default)</option><option value="yes">Enabled</option></select></div></div>
+</div>
+</section>
+<section class="group">
+<div class="group-head"><h2>ONVIF</h2><p>For NVRs and UniFi Protect.</p></div>
+<div class="panel configs-switch">
+<div class="field is-toggle"><div class="field-text"><label for="ONVIF">ONVIF server</label></div><div class="control"><input type="checkbox" role="switch" class="switch" id="ONVIF" data-key="ONVIF"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="ONVIF_WSDD">WS-Discovery</label><p class="hint" id="ONVIF_WSDD-hint">Lets ONVIF software find this camera on the same subnet.</p></div><div class="control"><input type="checkbox" role="switch" class="switch" id="ONVIF_WSDD" data-key="ONVIF_WSDD" aria-describedby="ONVIF_WSDD-hint"/></div></div>
+<div class="field"><div class="field-text"><label for="ONVIF_PROFILE">ONVIF profile</label></div><div class="control"><select id="ONVIF_PROFILE" data-key="ONVIF_PROFILE"><option value="high">High</option><option value="low">Low</option><option value="both">Both</option></select></div></div>
+<div class="field"><div class="field-text"><label for="ONVIF_NETIF">Network interface</label></div><div class="control"><select id="ONVIF_NETIF" data-key="ONVIF_NETIF"><option value="eth0">Ethernet</option><option value="wlan0">Wireless</option></select></div></div>
+<div class="field"><div class="field-text"><label for="ONVIF_UID">Device UID</label><p class="hint" id="ONVIF_UID-hint">Leave empty to use the camera serial number.</p></div><div class="control"><input type="text" id="ONVIF_UID" data-key="ONVIF_UID" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="ONVIF_UID-hint"/></div></div>
+</div>
+</section>
+<section class="group">
+<div class="group-head"><h2>Image</h2></div>
+<div class="panel configs-switch">
+<div class="field is-toggle"><div class="field-text"><label for="TIME_OSD">Time overlay</label><p class="hint" id="TIME_OSD-hint">Shows the time in the upper left corner, on cameras that do not already do so.</p></div><div class="control"><input type="checkbox" role="switch" class="switch" id="TIME_OSD" data-key="TIME_OSD" aria-describedby="TIME_OSD-hint"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="SNAPSHOT">Snapshots</label><p class="hint" id="SNAPSHOT-hint">Turn on the swap file as well to avoid memory problems.</p></div><div class="control"><input type="checkbox" role="switch" class="switch" id="SNAPSHOT" data-key="SNAPSHOT" aria-describedby="SNAPSHOT-hint"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="SNAPSHOT_LOW">Low resolution snapshots only</label><p class="hint" id="SNAPSHOT_LOW-hint">Uses less memory. Snapshots have no watermark.</p></div><div class="control"><input type="checkbox" role="switch" class="switch" id="SNAPSHOT_LOW" data-key="SNAPSHOT_LOW" aria-describedby="SNAPSHOT_LOW-hint"/></div></div>
+</div>
+</section>
+<section class="group">
+<div class="group-head"><h2>Sign-in</h2><p>Protects this site and the video stream. Leave the username empty for no sign-in.</p></div>
+<div class="panel configs-switch">
+<div class="field"><div class="field-text"><label for="USERNAME">Username</label></div><div class="control"><input type="text" id="USERNAME" data-key="USERNAME" autocomplete="off" autocapitalize="off" spellcheck="false"/></div></div>
+<div class="field"><div class="field-text"><label for="PASSWORD">Password</label><p class="hint" id="PASSWORD-hint">Used for this site, RTSP and ONVIF. Allowed special characters: \ | ! " $ % &amp; / ( ) ' ? ^ [ ] @ &lt; &gt; , ; . : - _</p></div><div class="control"><input type="password" id="PASSWORD" data-key="PASSWORD" autocomplete="new-password" aria-describedby="PASSWORD-hint"/></div></div>
+<div class="field"><div class="field-text"><label for="SSH_PASSWORD">Root password</label><p class="hint" id="SSH_PASSWORD-hint">For the root user over SSH, Telnet and FTP. Set one before turning any of them on. Allowed special characters: \ | ! " $ % &amp; / ( ) ' ? ^ [ ] @ &lt; &gt; , ; . : - _</p></div><div class="control"><input type="password" id="SSH_PASSWORD" data-key="SSH_PASSWORD" autocomplete="new-password" aria-describedby="SSH_PASSWORD-hint"/></div></div>
+</div>
+</section>
+<section class="group">
+<div class="group-head"><h2>Ports</h2></div>
+<div class="panel configs-switch">
+<div class="field"><div class="field-text"><label for="RTSP_PORT">RTSP port</label><p class="hint" id="RTSP_PORT-hint">Default 554.</p></div><div class="control"><input type="text" id="RTSP_PORT" data-key="RTSP_PORT" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="RTSP_PORT-hint"/></div></div>
+<div class="field"><div class="field-text"><label for="HTTPD_PORT">Web server port</label><p class="hint" id="HTTPD_PORT-hint">Default 80.</p></div><div class="control"><input type="text" id="HTTPD_PORT" data-key="HTTPD_PORT" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="HTTPD_PORT-hint"/></div></div>
+</div>
+</section>
+<section class="group">
+<div class="group-head"><h2>Services</h2></div>
+<div class="panel configs-switch">
+<div class="field is-toggle"><div class="field-text"><label for="SSHD">SSH server</label></div><div class="control"><input type="checkbox" role="switch" class="switch" id="SSHD" data-key="SSHD"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="FTPD">FTP server</label></div><div class="control"><input type="checkbox" role="switch" class="switch" id="FTPD" data-key="FTPD"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="BUSYBOX_FTPD">Legacy FTP server</label><p class="hint" id="BUSYBOX_FTPD-hint">Switch to the legacy BusyBox FTP server. If you are trying to disable Pure-FTPd as mentioned in <a target="_blank" href="https://github.com/shadow-1/yi-hack-v3/issues/129#issuecomment-361723075">this issue</a> you can enable this option instead of manually editing the system.sh file.</p></div><div class="control"><input type="checkbox" role="switch" class="switch" id="BUSYBOX_FTPD" data-key="BUSYBOX_FTPD" aria-describedby="BUSYBOX_FTPD-hint"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="TELNETD">Telnet server</label><p class="hint" id="TELNETD-hint">Telnet is not encrypted. Use SSH instead.</p></div><div class="control"><input type="checkbox" role="switch" class="switch" id="TELNETD" data-key="TELNETD" aria-describedby="TELNETD-hint"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="NTPD">Time sync (NTP)</label><p class="hint" id="NTPD-hint">Needed to keep the right time when the cloud is disabled.</p></div><div class="control"><input type="checkbox" role="switch" class="switch" id="NTPD" data-key="NTPD" aria-describedby="NTPD-hint"/></div></div>
+<div class="field"><div class="field-text"><label for="NTP_SERVER">NTP server</label></div><div class="control"><input type="text" id="NTP_SERVER" data-key="NTP_SERVER" autocomplete="off" autocapitalize="off" spellcheck="false"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="HTTPD">Web server</label><p class="hint" id="HTTPD-hint"><strong>If you turn this off, you can no longer open this site.</strong></p></div><div class="control"><input type="checkbox" role="switch" class="switch" id="HTTPD" data-key="HTTPD" aria-describedby="HTTPD-hint"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="PROXYCHAINSNG">Proxychains</label><p class="hint" id="PROXYCHAINSNG-hint">Proxychains-ng is a way to bypass the region restrictions imposed by Yi when using a Chinese camera outside China. See the GitHub page for more info on how to configure it.</p></div><div class="control"><input type="checkbox" role="switch" class="switch" id="PROXYCHAINSNG" data-key="PROXYCHAINSNG" aria-describedby="PROXYCHAINSNG-hint"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="SWAP_FILE">Swap file</label><p class="hint" id="SWAP_FILE-hint">Creates a file on the SD card to extend memory. Recommended with snapshots, MQTT and Home Assistant. Always on for yi_home and yi_dome.</p></div><div class="control"><input type="checkbox" role="switch" class="switch" id="SWAP_FILE" data-key="SWAP_FILE" aria-describedby="SWAP_FILE-hint"/></div></div>
+</div>
+</section>
+<section class="group">
+<div class="group-head"><h2>Scheduled commands</h2></div>
+<div class="panel configs-switch">
+<div class="field"><div class="field-text"><label for="CRONTAB">Crontab</label><p class="hint" id="CRONTAB-hint">Uses crontab syntax. Allowed special chars: \ | ! " $ % &amp; / ( ) ' ? ^ [ ] @ &lt; &gt; , ; . : - _</p></div><div class="control"><pre class="cron" aria-hidden="true">┌ minute (0-59)
+│ ┌ hour (0-23)
+│ │ ┌ day of month (1-31)
+│ │ │ ┌ month (1-12)
+│ │ │ │ ┌ day of week (0-6, Sunday = 0)
+* * * * *</pre><textarea id="CRONTAB" data-key="CRONTAB" rows="4" spellcheck="false" aria-describedby="CRONTAB-hint"></textarea></div></div>
+</div>
+</section>
+<div class="savebar"><p class="savebar-note">Changes take effect after the camera restarts.</p><p id="save-status" class="save-status" role="status"></p><button type="button" class="btn primary" id="button-save">Save changes</button></div>

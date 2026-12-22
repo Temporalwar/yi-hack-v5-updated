@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Yi camera</title>
+<meta name="author" content="gaggi, TheCrypt0, ramundomario, roleo, alienatedsec, Temporalwar"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" type="image/png" href="images/favicon.png"/>
+<link rel="apple-touch-icon" href="images/touch-icon-iphone-6-plus.png"/>
+<script>try{var t=localStorage.getItem('yi-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="css/app.css?v=@VERSION@"/>
+<script src="js/jquery.min.js"></script>
+<script src="cgi-bin/hostname.js"></script>
+<script src="js/app.js?v=@VERSION@"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 5h16v11H4zM8 20h8M12 16v4"/></symbol>
+<symbol id="i-shot" viewBox="0 0 24 24"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-ptz" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></symbol>
+<symbol id="i-rec" viewBox="0 0 24 24"><path d="M3 6h12v12H3zM15 11l6-4v10l-6-4z"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><circle cx="12" cy="10" r="7"/><circle cx="12" cy="10" r="2.5"/><path d="M9 17l-2 4h10l-2-4"/></symbol>
+<symbol id="i-sys" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9c5-5 13-5 18 0M6 13c3.5-3.3 8.5-3.3 12 0M9.2 16.5c1.7-1.5 3.9-1.5 5.6 0"/><circle cx="12" cy="20" r=".6"/></symbol>
+<symbol id="i-mqtt" viewBox="0 0 24 24"><circle cx="5" cy="19" r="1.5"/><path d="M4 12a8 8 0 0 1 8 8M4 5a15 15 0 0 1 15 15"/></symbol>
+<symbol id="i-proxy" viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.5"/></symbol>
+<symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</defs></svg>
+<a class="skip" href="#container">Skip to content</a>
+<header class="topbar">
+<button type="button" class="icon-btn" id="nav-toggle" aria-expanded="false" aria-controls="sidebar" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
+<span class="topbar-name" data-hostname>Yi camera</span>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="index.html"><span class="lens" aria-hidden="true"></span><span><strong data-hostname>Yi camera</strong><small>yi-hack-v5 updated</small></span></a>
+<nav aria-label="Main">
+<h2>Monitor</h2>
+<ul>
+<li><a href="?page=status" data-nav="status"><svg><use href="#i-home"/></svg>Overview</a></li>
+<li><a href="?page=snapshot" data-nav="snapshot"><svg><use href="#i-shot"/></svg>Snapshot</a></li>
+<li><a href="?page=ptz" data-nav="ptz"><svg><use href="#i-ptz"/></svg>Pan and tilt</a></li>
+<li><a href="?page=eventsdir" data-nav="eventsdir eventsfile"><svg><use href="#i-rec"/></svg>Recordings</a></li>
+</ul>
+<h2>Settings</h2>
+<ul>
+<li><a href="?page=camera_settings" data-nav="camera_settings"><svg><use href="#i-cam"/></svg>Camera</a></li>
+<li><a href="?page=configurations" data-nav="configurations tz"><svg><use href="#i-sys"/></svg>System</a></li>
+<li><a href="?page=wifi" data-nav="wifi"><svg><use href="#i-wifi"/></svg>Wi-Fi</a></li>
+<li><a href="?page=mqtt" data-nav="mqtt mqtt_adv"><svg><use href="#i-mqtt"/></svg>MQTT</a></li>
+<li><a href="?page=proxy" data-nav="proxy"><svg><use href="#i-proxy"/></svg>Proxy</a></li>
+</ul>
+<h2>Device</h2>
+<ul>
+<li><a href="?page=maintenance" data-nav="maintenance update reboot"><svg><use href="#i-tool"/></svg>Maintenance</a></li>
+<li><a href="?page=about" data-nav="about"><svg><use href="#i-info"/></svg>About</a></li>
+</ul>
+</nav>
+<button type="button" class="theme-btn" id="theme-switcher"><svg aria-hidden="true"><use href="#i-theme"/></svg><span>Switch theme</span></button>
+</aside>
+<main id="container" tabindex="-1"><p class="loading">Loading...</p></main>
+<noscript><p class="empty">This page needs JavaScript.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<header class="page-head"><div><h1>Overview</h1><p id="model-line">Live status of this camera.</p></div><p id="loading-status" class="loading" role="status"></p></header>
+<div class="overview">
+<section class="viewer" aria-label="Camera image">
+<div class="viewer-frame"><img id="live" alt="Latest camera image" hidden/><p id="live-msg" role="status">Loading image...</p></div>
+<div class="viewer-bar"><span class="when" id="live-time"></span><button type="button" class="btn" id="live-auto" aria-pressed="false">Auto refresh</button><button type="button" class="btn" id="live-refresh">Refresh</button></div>
+</section>
+<dl class="panel health">
+<div><dt>Wi-Fi signal</dt><dd id="wlan_strength_text">-</dd><div class="meter" id="m-wifi"><i></i></div></div>
+<div><dt>Free SD card space</dt><dd id="free_sd">-</dd><div class="meter" id="m-sd"><i></i></div></div>
+<div><dt>Available memory</dt><dd id="memory">-</dd><div class="meter" id="m-mem"><i></i></div></div>
+<div><dt>Running for</dt><dd id="uptime">-</dd></div>
+<div><dt>Load average</dt><dd id="load_avg">-</dd></div>
+</dl>
+</div>
+<section class="group">
+<div class="group-head"><h2>Stream and snapshot links</h2><p>Use these in VLC, Home Assistant or your NVR.</p></div>
+<ul class="panel links" id="links"><li class="empty">Loading links...</li></ul>
+</section>
+<section class="group">
+<div class="group-head"><h2>Network</h2></div>
+<dl class="panel facts">
+<div><dt>Wi-Fi network</dt><dd id="wlan_essid"></dd></div>
+<div><dt>IP address</dt><dd id="local_ip"></dd></div>
+<div><dt>Gateway</dt><dd id="gateway"></dd></div>
+<div><dt>Netmask</dt><dd id="netmask"></dd></div>
+<div><dt>MAC address</dt><dd id="mac_addr"></dd></div>
+<div><dt>Hostname</dt><dd id="hostname"></dd></div>
+</dl>
+</section>
+<section class="group">
+<div class="group-head"><h2>Device</h2></div>
+<dl class="panel facts">
+<div><dt>SD card version</dt><dd id="fw_version"></dd></div>
+<div><dt>Baseline version</dt><dd id="basefw_version"></dd></div>
+<div><dt>Yi firmware</dt><dd id="home_version"></dd></div>
+<div><dt>Model</dt><dd id="model_suffix"></dd></div>
+<div><dt>Hardware ID</dt><dd id="hardware_id"></dd></div>
+<div><dt>Serial number</dt><dd id="serial_number"></dd></div>
+<div><dt>Pan and tilt</dt><dd id="ptz"></dd></div>
+<div><dt>Camera time</dt><dd id="local_time"></dd></div>
+</dl>
+</section>

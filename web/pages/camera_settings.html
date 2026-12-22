@@ -1,0 +1,44 @@
+<header class="page-head"><div><h1>Camera</h1><p>Video, detection and sound settings. These are separate from the settings in the Yi app.</p></div><p id="loading-status" class="loading" role="status"></p></header>
+<section class="group">
+<div class="group-head"><h2>Camera</h2></div>
+<div class="panel configs-switch">
+<div class="field is-toggle"><div class="field-text"><label for="SWITCH_ON">Camera on</label><p class="hint" id="SWITCH_ON-hint">Turns the video on or off.</p></div><div class="control"><input type="checkbox" role="switch" class="switch" id="SWITCH_ON" data-key="SWITCH_ON" aria-describedby="SWITCH_ON-hint"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="MIC">Microphone</label></div><div class="control"><input type="checkbox" role="switch" class="switch" id="MIC" data-key="MIC"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="LED">Status light</label></div><div class="control"><input type="checkbox" role="switch" class="switch" id="LED" data-key="LED"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="IR">Infrared night vision</label></div><div class="control"><input type="checkbox" role="switch" class="switch" id="IR" data-key="IR"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="ROTATE">Rotate image</label><p class="hint" id="ROTATE-hint">For ceiling-mounted cameras.</p></div><div class="control"><input type="checkbox" role="switch" class="switch" id="ROTATE" data-key="ROTATE" aria-describedby="ROTATE-hint"/></div></div>
+</div>
+</section>
+<section class="group">
+<div class="group-head"><h2>Recording</h2></div>
+<div class="panel configs-switch">
+<div class="field is-toggle"><div class="field-text"><label for="SAVE_VIDEO_ON_MOTION">Record only when motion is detected</label><p class="hint" id="SAVE_VIDEO_ON_MOTION-hint">When off, video is recorded all the time. Applies only if recording is enabled.</p></div><div class="control"><input type="checkbox" role="switch" class="switch" id="SAVE_VIDEO_ON_MOTION" data-key="SAVE_VIDEO_ON_MOTION" aria-describedby="SAVE_VIDEO_ON_MOTION-hint"/></div></div>
+</div>
+</section>
+<section class="group">
+<div class="group-head"><h2>Detection</h2><p>What counts as an event.</p></div>
+<div class="panel configs-switch">
+<div class="field"><div class="field-text"><label for="SENSITIVITY">Motion sensitivity</label></div><div class="control"><select id="SENSITIVITY" data-key="SENSITIVITY"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="MOTION_DETECTION">Any motion</label><p class="hint" id="MOTION_DETECTION-hint">Turning this on turns off all other AI detections.</p></div><div class="control"><input type="checkbox" role="switch" class="switch" id="MOTION_DETECTION" data-key="MOTION_DETECTION" aria-describedby="MOTION_DETECTION-hint"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="AI_HUMAN_DETECTION">People</label></div><div class="control"><input type="checkbox" role="switch" class="switch" id="AI_HUMAN_DETECTION" data-key="AI_HUMAN_DETECTION"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="AI_VEHICLE_DETECTION">Vehicles</label></div><div class="control"><input type="checkbox" role="switch" class="switch" id="AI_VEHICLE_DETECTION" data-key="AI_VEHICLE_DETECTION"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="AI_ANIMAL_DETECTION">Animals</label></div><div class="control"><input type="checkbox" role="switch" class="switch" id="AI_ANIMAL_DETECTION" data-key="AI_ANIMAL_DETECTION"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="FACE_DETECTION">Faces</label></div><div class="control"><input type="checkbox" role="switch" class="switch" id="FACE_DETECTION" data-key="FACE_DETECTION"/></div></div>
+</div>
+</section>
+<section class="group">
+<div class="group-head"><h2>Sound</h2></div>
+<div class="panel configs-switch">
+<div class="field is-toggle"><div class="field-text"><label for="SOUND_DETECTION">Sound detection</label><p class="hint" id="SOUND_DETECTION-hint">Not supported by every model.</p></div><div class="control"><input type="checkbox" role="switch" class="switch" id="SOUND_DETECTION" data-key="SOUND_DETECTION" aria-describedby="SOUND_DETECTION-hint"/></div></div>
+<div class="field"><div class="field-text"><label for="SOUND_SENSITIVITY">Sound sensitivity</label></div><div class="control"><select id="SOUND_SENSITIVITY" data-key="SOUND_SENSITIVITY"><option value="50">50</option><option value="60">60</option><option value="70">70</option><option value="80">80</option><option value="90">90</option></select></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="BABY_CRYING_DETECT">Baby crying</label><p class="hint" id="BABY_CRYING_DETECT-hint">Not supported by every model.</p></div><div class="control"><input type="checkbox" role="switch" class="switch" id="BABY_CRYING_DETECT" data-key="BABY_CRYING_DETECT" aria-describedby="BABY_CRYING_DETECT-hint"/></div></div>
+</div>
+</section>
+<section class="group">
+<div class="group-head"><h2>Pan and tilt</h2></div>
+<div class="panel configs-switch">
+<div class="field is-toggle"><div class="field-text"><label for="MOTION_TRACKING">Follow moving targets</label><p class="hint" id="MOTION_TRACKING-hint">Pan and tilt models only.</p></div><div class="control"><input type="checkbox" role="switch" class="switch" id="MOTION_TRACKING" data-key="MOTION_TRACKING" aria-describedby="MOTION_TRACKING-hint"/></div></div>
+<div class="field"><div class="field-text"><label for="CRUISE">Automatic tour</label><p class="hint" id="CRUISE-hint">Pan and tilt models only.</p></div><div class="control"><select id="CRUISE" data-key="CRUISE" aria-describedby="CRUISE-hint"><option value="no">Off</option><option value="presets">Preset tour</option><option value="360">360° tour</option></select></div></div>
+</div>
+</section>
+<div class="savebar"><p class="savebar-note">Changes take effect immediately.</p><p id="save-status" class="save-status" role="status"></p><button type="button" class="btn primary" id="button-save">Save changes</button></div>

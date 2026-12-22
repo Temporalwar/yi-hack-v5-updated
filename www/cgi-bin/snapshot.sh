@@ -1,14 +1,14 @@
 #!/bin/sh
 
-# 1.1.0
+# 1.5.1
 
 validateFile()
 {
     case $1 in
         *[\'!\"@\#\$%\&^*\(\),:\;]* )
-            echo "invalid";;
+            return 1;;
         *)
-            echo $1;;
+            return 0;;
     esac
 }
 
@@ -20,6 +20,21 @@ if grep -q SWITCH_ON=no "$CONF_FILE"; then
     printf "Content-type: application/json\r\n\r\n"
     printf "{\n"
     printf "\"%s\":\"%s\"\\n" "error" "true"
+    printf "}"
+    exit 0
+fi
+
+# system.sh creates this file at boot when snapshots are off, and imggrabber
+# returns nothing while it exists. Check it rather than the setting, which
+# only takes effect after a restart. 409 tells the page why there is no image.
+if [ -f /tmp/snapshot.disabled ]; then
+    REASON="disabled"
+    grep -q "^SNAPSHOT=yes" "$YI_HACK_PREFIX/etc/system.conf" && REASON="restart"
+    printf "Status: 409 Conflict\r\n"
+    printf "Content-type: application/json\r\n\r\n"
+    printf "{\n"
+    printf "\"%s\":\"%s\",\n" "error" "true"
+    printf "\"%s\":\"%s\"\n" "reason" "$REASON"
     printf "}"
     exit 0
 fi

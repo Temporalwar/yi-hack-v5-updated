@@ -1,0 +1,91 @@
+<header class="page-head"><div><h1>MQTT discovery</h1><p>Publishes camera details and settings over MQTT, including Home Assistant discovery. Set up the broker on the <a href="?page=mqtt">MQTT</a> page first.</p></div><p id="loading-status" class="loading" role="status"></p></header>
+<section class="group">
+<div class="group-head"><h2>Information</h2><p>Information Advertise contain global information that should not change frequently like: Hostname, Firmware Version, Base Version, Model Suffix, Serial Number, Address, Netmask, Gateway, MAC Address, Wifi ESSID.</p></div>
+<div class="panel configs-switch">
+<div class="field is-toggle"><div class="field-text"><label for="MQTT_ADV_INFO_GLOBAL_ENABLE">Enabled</label></div><div class="control"><input type="checkbox" role="switch" class="switch" id="MQTT_ADV_INFO_GLOBAL_ENABLE" data-key="MQTT_ADV_INFO_GLOBAL_ENABLE"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="MQTT_ADV_INFO_GLOBAL_BOOT">Publish at startup</label></div><div class="control"><input type="checkbox" role="switch" class="switch" id="MQTT_ADV_INFO_GLOBAL_BOOT" data-key="MQTT_ADV_INFO_GLOBAL_BOOT"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="MQTT_ADV_INFO_GLOBAL_CRON">Publish on a schedule</label></div><div class="control"><input type="checkbox" role="switch" class="switch" id="MQTT_ADV_INFO_GLOBAL_CRON" data-key="MQTT_ADV_INFO_GLOBAL_CRON"/></div></div>
+<div class="field"><div class="field-text"><label for="MQTT_ADV_INFO_GLOBAL_CRONTAB">Schedule</label><p class="hint" id="MQTT_ADV_INFO_GLOBAL_CRONTAB-hint">Uses crontab syntax.</p></div><div class="control"><pre class="cron" aria-hidden="true">┌ minute (0-59)
+│ ┌ hour (0-23)
+│ │ ┌ day of month (1-31)
+│ │ │ ┌ month (1-12)
+│ │ │ │ ┌ day of week (0-6, Sunday = 0)
+* * * * *</pre><input type="text" id="MQTT_ADV_INFO_GLOBAL_CRONTAB" data-key="MQTT_ADV_INFO_GLOBAL_CRONTAB" placeholder="0 * * * *" autocomplete="off" autocapitalize="off" spellcheck="false" class="mono" aria-describedby="MQTT_ADV_INFO_GLOBAL_CRONTAB-hint"/></div></div>
+<div class="field"><div class="field-text"><label for="MQTT_ADV_INFO_GLOBAL_TOPIC">Topic suffix</label></div><div class="control"><input type="text" id="MQTT_ADV_INFO_GLOBAL_TOPIC" data-key="MQTT_ADV_INFO_GLOBAL_TOPIC" placeholder="info_global" autocomplete="off" autocapitalize="off" spellcheck="false"/></div></div>
+<div class="field"><div class="field-text"><label for="MQTT_ADV_INFO_GLOBAL_RETAIN">Keep last message</label><p class="hint" id="MQTT_ADV_INFO_GLOBAL_RETAIN-hint">1 keeps the last message on the broker for new subscribers, 0 does not.</p></div><div class="control"><input type="text" id="MQTT_ADV_INFO_GLOBAL_RETAIN" data-key="MQTT_ADV_INFO_GLOBAL_RETAIN" placeholder="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="MQTT_ADV_INFO_GLOBAL_RETAIN-hint"/></div></div>
+<div class="field"><div class="field-text"><label for="MQTT_ADV_INFO_GLOBAL_QOS">QoS</label><p class="hint" id="MQTT_ADV_INFO_GLOBAL_QOS-hint">0 = at most once, 1 = at least once, 2 = exactly once.</p></div><div class="control"><input type="text" id="MQTT_ADV_INFO_GLOBAL_QOS" data-key="MQTT_ADV_INFO_GLOBAL_QOS" placeholder="0" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="MQTT_ADV_INFO_GLOBAL_QOS-hint"/></div></div>
+</div>
+</section>
+<section class="group">
+<div class="group-head"><h2>Links</h2><p>Link Advertise contain links: High res stream, Low res stream, Only audio stream, High res snapshot, Low res snapshot.</p></div>
+<div class="panel configs-switch">
+<div class="field is-toggle"><div class="field-text"><label for="MQTT_ADV_LINK_ENABLE">Enabled</label></div><div class="control"><input type="checkbox" role="switch" class="switch" id="MQTT_ADV_LINK_ENABLE" data-key="MQTT_ADV_LINK_ENABLE"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="MQTT_ADV_LINK_BOOT">Publish at startup</label></div><div class="control"><input type="checkbox" role="switch" class="switch" id="MQTT_ADV_LINK_BOOT" data-key="MQTT_ADV_LINK_BOOT"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="MQTT_ADV_LINK_CRON">Publish on a schedule</label></div><div class="control"><input type="checkbox" role="switch" class="switch" id="MQTT_ADV_LINK_CRON" data-key="MQTT_ADV_LINK_CRON"/></div></div>
+<div class="field"><div class="field-text"><label for="MQTT_ADV_LINK_CRONTAB">Schedule</label><p class="hint" id="MQTT_ADV_LINK_CRONTAB-hint">Uses crontab syntax.</p></div><div class="control"><pre class="cron" aria-hidden="true">┌ minute (0-59)
+│ ┌ hour (0-23)
+│ │ ┌ day of month (1-31)
+│ │ │ ┌ month (1-12)
+│ │ │ │ ┌ day of week (0-6, Sunday = 0)
+* * * * *</pre><input type="text" id="MQTT_ADV_LINK_CRONTAB" data-key="MQTT_ADV_LINK_CRONTAB" placeholder="0 * * * *" autocomplete="off" autocapitalize="off" spellcheck="false" class="mono" aria-describedby="MQTT_ADV_LINK_CRONTAB-hint"/></div></div>
+<div class="field"><div class="field-text"><label for="MQTT_ADV_LINK_TOPIC">Topic suffix</label></div><div class="control"><input type="text" id="MQTT_ADV_LINK_TOPIC" data-key="MQTT_ADV_LINK_TOPIC" placeholder="links" autocomplete="off" autocapitalize="off" spellcheck="false"/></div></div>
+<div class="field"><div class="field-text"><label for="MQTT_ADV_LINK_RETAIN">Keep last message</label><p class="hint" id="MQTT_ADV_LINK_RETAIN-hint">1 keeps the last message on the broker for new subscribers, 0 does not.</p></div><div class="control"><input type="text" id="MQTT_ADV_LINK_RETAIN" data-key="MQTT_ADV_LINK_RETAIN" placeholder="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="MQTT_ADV_LINK_RETAIN-hint"/></div></div>
+<div class="field"><div class="field-text"><label for="MQTT_ADV_LINK_QOS">QoS</label><p class="hint" id="MQTT_ADV_LINK_QOS-hint">0 = at most once, 1 = at least once, 2 = exactly once.</p></div><div class="control"><input type="text" id="MQTT_ADV_LINK_QOS" data-key="MQTT_ADV_LINK_QOS" placeholder="0" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="MQTT_ADV_LINK_QOS-hint"/></div></div>
+</div>
+</section>
+<section class="group">
+<div class="group-head"><h2>Camera settings</h2><p>Camera Settings Advertise contain the information of Camera Settings page: Switch on/off camera, Sound Detection, Status Led, IR Led, Rotate.</p></div>
+<div class="panel configs-switch">
+<div class="field is-toggle"><div class="field-text"><label for="MQTT_ADV_CAMERA_SETTING_ENABLE">Enabled</label></div><div class="control"><input type="checkbox" role="switch" class="switch" id="MQTT_ADV_CAMERA_SETTING_ENABLE" data-key="MQTT_ADV_CAMERA_SETTING_ENABLE"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="MQTT_ADV_CAMERA_SETTING_BOOT">Publish at startup</label></div><div class="control"><input type="checkbox" role="switch" class="switch" id="MQTT_ADV_CAMERA_SETTING_BOOT" data-key="MQTT_ADV_CAMERA_SETTING_BOOT"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="MQTT_ADV_CAMERA_SETTING_CRON">Publish on a schedule</label></div><div class="control"><input type="checkbox" role="switch" class="switch" id="MQTT_ADV_CAMERA_SETTING_CRON" data-key="MQTT_ADV_CAMERA_SETTING_CRON"/></div></div>
+<div class="field"><div class="field-text"><label for="MQTT_ADV_CAMERA_SETTING_CRONTAB">Schedule</label><p class="hint" id="MQTT_ADV_CAMERA_SETTING_CRONTAB-hint">Uses crontab syntax.</p></div><div class="control"><pre class="cron" aria-hidden="true">┌ minute (0-59)
+│ ┌ hour (0-23)
+│ │ ┌ day of month (1-31)
+│ │ │ ┌ month (1-12)
+│ │ │ │ ┌ day of week (0-6, Sunday = 0)
+* * * * *</pre><input type="text" id="MQTT_ADV_CAMERA_SETTING_CRONTAB" data-key="MQTT_ADV_CAMERA_SETTING_CRONTAB" placeholder="0 * * * *" autocomplete="off" autocapitalize="off" spellcheck="false" class="mono" aria-describedby="MQTT_ADV_CAMERA_SETTING_CRONTAB-hint"/></div></div>
+<div class="field"><div class="field-text"><label for="MQTT_ADV_CAMERA_SETTING_TOPIC">Topic suffix</label></div><div class="control"><input type="text" id="MQTT_ADV_CAMERA_SETTING_TOPIC" data-key="MQTT_ADV_CAMERA_SETTING_TOPIC" placeholder="camera_setting" autocomplete="off" autocapitalize="off" spellcheck="false"/></div></div>
+<div class="field"><div class="field-text"><label for="MQTT_ADV_CAMERA_SETTING_RETAIN">Keep last message</label><p class="hint" id="MQTT_ADV_CAMERA_SETTING_RETAIN-hint">1 keeps the last message on the broker for new subscribers, 0 does not.</p></div><div class="control"><input type="text" id="MQTT_ADV_CAMERA_SETTING_RETAIN" data-key="MQTT_ADV_CAMERA_SETTING_RETAIN" placeholder="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="MQTT_ADV_CAMERA_SETTING_RETAIN-hint"/></div></div>
+<div class="field"><div class="field-text"><label for="MQTT_ADV_CAMERA_SETTING_QOS">QoS</label><p class="hint" id="MQTT_ADV_CAMERA_SETTING_QOS-hint">0 = at most once, 1 = at least once, 2 = exactly once.</p></div><div class="control"><input type="text" id="MQTT_ADV_CAMERA_SETTING_QOS" data-key="MQTT_ADV_CAMERA_SETTING_QOS" placeholder="0" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="MQTT_ADV_CAMERA_SETTING_QOS-hint"/></div></div>
+</div>
+</section>
+<section class="group">
+<div class="group-head"><h2>Telemetry</h2><p>Telemetry Advertise contain the information of Telemetry page that change frequently: Wlan Strenght, Uptime, FreeSD, Free Memory, Total Memory, Load Average.</p></div>
+<div class="panel configs-switch">
+<div class="field is-toggle"><div class="field-text"><label for="MQTT_ADV_TELEMETRY_ENABLE">Enabled</label></div><div class="control"><input type="checkbox" role="switch" class="switch" id="MQTT_ADV_TELEMETRY_ENABLE" data-key="MQTT_ADV_TELEMETRY_ENABLE"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="MQTT_ADV_TELEMETRY_BOOT">Publish at startup</label></div><div class="control"><input type="checkbox" role="switch" class="switch" id="MQTT_ADV_TELEMETRY_BOOT" data-key="MQTT_ADV_TELEMETRY_BOOT"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="MQTT_ADV_TELEMETRY_CRON">Publish on a schedule</label></div><div class="control"><input type="checkbox" role="switch" class="switch" id="MQTT_ADV_TELEMETRY_CRON" data-key="MQTT_ADV_TELEMETRY_CRON"/></div></div>
+<div class="field"><div class="field-text"><label for="MQTT_ADV_TELEMETRY_CRONTAB">Schedule</label><p class="hint" id="MQTT_ADV_TELEMETRY_CRONTAB-hint">Uses crontab syntax.</p></div><div class="control"><pre class="cron" aria-hidden="true">┌ minute (0-59)
+│ ┌ hour (0-23)
+│ │ ┌ day of month (1-31)
+│ │ │ ┌ month (1-12)
+│ │ │ │ ┌ day of week (0-6, Sunday = 0)
+* * * * *</pre><input type="text" id="MQTT_ADV_TELEMETRY_CRONTAB" data-key="MQTT_ADV_TELEMETRY_CRONTAB" placeholder="0 * * * *" autocomplete="off" autocapitalize="off" spellcheck="false" class="mono" aria-describedby="MQTT_ADV_TELEMETRY_CRONTAB-hint"/></div></div>
+<div class="field"><div class="field-text"><label for="MQTT_ADV_TELEMETRY_TOPIC">Topic suffix</label></div><div class="control"><input type="text" id="MQTT_ADV_TELEMETRY_TOPIC" data-key="MQTT_ADV_TELEMETRY_TOPIC" placeholder="telemetry" autocomplete="off" autocapitalize="off" spellcheck="false"/></div></div>
+<div class="field"><div class="field-text"><label for="MQTT_ADV_TELEMETRY_RETAIN">Keep last message</label><p class="hint" id="MQTT_ADV_TELEMETRY_RETAIN-hint">1 keeps the last message on the broker for new subscribers, 0 does not.</p></div><div class="control"><input type="text" id="MQTT_ADV_TELEMETRY_RETAIN" data-key="MQTT_ADV_TELEMETRY_RETAIN" placeholder="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="MQTT_ADV_TELEMETRY_RETAIN-hint"/></div></div>
+<div class="field"><div class="field-text"><label for="MQTT_ADV_TELEMETRY_QOS">QoS</label><p class="hint" id="MQTT_ADV_TELEMETRY_QOS-hint">0 = at most once, 1 = at least once, 2 = exactly once.</p></div><div class="control"><input type="text" id="MQTT_ADV_TELEMETRY_QOS" data-key="MQTT_ADV_TELEMETRY_QOS" placeholder="0" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="MQTT_ADV_TELEMETRY_QOS-hint"/></div></div>
+</div>
+</section>
+<section class="group">
+<div class="group-head"><h2>Home Assistant</h2><p>The discovery of MQTT devices will enable one to use MQTT devices with only minimal configuration effort on the side of Home Assistant. See <a href="https://www.home-assistant.io/docs/mqtt/discovery/">Home Assistant MQTT Discovery</a> for more information</p></div>
+<div class="panel configs-switch">
+<div class="field is-toggle"><div class="field-text"><label for="enable-homeassistant">Enabled</label></div><div class="control"><input type="checkbox" role="switch" class="switch" id="enable-homeassistant" data-key="HOMEASSISTANT_ENABLE"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="enable-homeassistant-boot">Publish at startup</label></div><div class="control"><input type="checkbox" role="switch" class="switch" id="enable-homeassistant-boot" data-key="HOMEASSISTANT_BOOT"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="enable-homeassistant-cron">Publish on a schedule</label></div><div class="control"><input type="checkbox" role="switch" class="switch" id="enable-homeassistant-cron" data-key="HOMEASSISTANT_CRON"/></div></div>
+<div class="field"><div class="field-text"><label for="HOMEASSISTANT_CRONTAB">Schedule</label><p class="hint" id="HOMEASSISTANT_CRONTAB-hint">Uses crontab syntax.</p></div><div class="control"><pre class="cron" aria-hidden="true">┌ minute (0-59)
+│ ┌ hour (0-23)
+│ │ ┌ day of month (1-31)
+│ │ │ ┌ month (1-12)
+│ │ │ │ ┌ day of week (0-6, Sunday = 0)
+* * * * *</pre><input type="text" id="HOMEASSISTANT_CRONTAB" data-key="HOMEASSISTANT_CRONTAB" placeholder="*/10 * * * *" autocomplete="off" autocapitalize="off" spellcheck="false" class="mono" aria-describedby="HOMEASSISTANT_CRONTAB-hint"/></div></div>
+<div class="field"><div class="field-text"><label for="HOMEASSISTANT_MQTT_PREFIX">Discovery prefix</label></div><div class="control"><input type="text" id="HOMEASSISTANT_MQTT_PREFIX" data-key="HOMEASSISTANT_MQTT_PREFIX" placeholder="homeassistant" autocomplete="off" autocapitalize="off" spellcheck="false"/></div></div>
+<div class="field"><div class="field-text"><label for="HOMEASSISTANT_NAME">Device name</label></div><div class="control"><input type="text" id="HOMEASSISTANT_NAME" data-key="HOMEASSISTANT_NAME" placeholder="YI Camera" autocomplete="off" autocapitalize="off" spellcheck="false"/></div></div>
+<div class="field"><div class="field-text"><label for="HOMEASSISTANT_IDENTIFIERS">Device ID</label><p class="hint" id="HOMEASSISTANT_IDENTIFIERS-hint">Must be unique, with no spaces.</p></div><div class="control"><input type="text" id="HOMEASSISTANT_IDENTIFIERS" data-key="HOMEASSISTANT_IDENTIFIERS" placeholder="yi-cam" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="HOMEASSISTANT_IDENTIFIERS-hint"/></div></div>
+<div class="field"><div class="field-text"><label for="HOMEASSISTANT_MANUFACTURER">Manufacturer</label></div><div class="control"><input type="text" id="HOMEASSISTANT_MANUFACTURER" data-key="HOMEASSISTANT_MANUFACTURER" placeholder="YI Hack" autocomplete="off" autocapitalize="off" spellcheck="false"/></div></div>
+<div class="field"><div class="field-text"><label for="HOMEASSISTANT_MODEL">Model</label></div><div class="control"><input type="text" id="HOMEASSISTANT_MODEL" data-key="HOMEASSISTANT_MODEL" placeholder="Y" autocomplete="off" autocapitalize="off" spellcheck="false"/></div></div>
+<div class="field"><div class="field-text"><label for="HOMEASSISTANT_RETAIN">Keep last message</label><p class="hint" id="HOMEASSISTANT_RETAIN-hint">1 keeps the last message on the broker for new subscribers, 0 does not.</p></div><div class="control"><input type="text" id="HOMEASSISTANT_RETAIN" data-key="HOMEASSISTANT_RETAIN" placeholder="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="HOMEASSISTANT_RETAIN-hint"/></div></div>
+<div class="field"><div class="field-text"><label for="HOMEASSISTANT_QOS">QoS</label><p class="hint" id="HOMEASSISTANT_QOS-hint">0 = at most once, 1 = at least once, 2 = exactly once.</p></div><div class="control"><input type="text" id="HOMEASSISTANT_QOS" data-key="HOMEASSISTANT_QOS" placeholder="0" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="HOMEASSISTANT_QOS-hint"/></div></div>
+</div>
+</section>
+<div class="savebar"><p class="savebar-note">Changes take effect after the camera restarts.</p><p id="save-status" class="save-status" role="status"></p><button type="button" class="btn primary" id="button-save">Save changes</button></div>

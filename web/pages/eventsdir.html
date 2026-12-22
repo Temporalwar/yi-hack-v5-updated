@@ -1,0 +1,21 @@
+<header class="page-head"><div><h1>Recordings</h1><p>Video saved on the SD card, grouped by hour.</p></div><p id="loading-status" class="loading" role="status"></p></header>
+<div id="table-container" class="list-wrap" aria-live="polite"></div>
+<section class="group">
+<div class="group-head"><h2>Storage</h2></div>
+<div class="panel configs-switch">
+<div class="field"><div class="field-text"><label for="FREE_SPACE">Free space to keep (%)</label><p class="hint" id="FREE_SPACE-hint">Older recordings are deleted to keep this much of the SD card free. 0 turns it off.</p></div><div class="control"><input type="text" id="FREE_SPACE" data-key="FREE_SPACE" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="FREE_SPACE-hint"/></div></div>
+</div>
+</section>
+<section class="group">
+<div class="group-head"><h2>FTP upload</h2></div>
+<div class="panel configs-switch">
+<div class="field is-toggle"><div class="field-text"><label for="FTP_UPLOAD">Upload recordings by FTP</label></div><div class="control"><input type="checkbox" role="switch" class="switch" id="FTP_UPLOAD" data-key="FTP_UPLOAD"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="FTP_FILE_DELETE_AFTER_UPLOAD">Delete from the camera after upload</label><p class="hint" id="FTP_FILE_DELETE_AFTER_UPLOAD-hint">Recordings are removed from the SD card once they are copied.</p></div><div class="control"><input type="checkbox" role="switch" class="switch" id="FTP_FILE_DELETE_AFTER_UPLOAD" data-key="FTP_FILE_DELETE_AFTER_UPLOAD" aria-describedby="FTP_FILE_DELETE_AFTER_UPLOAD-hint"/></div></div>
+<div class="field"><div class="field-text"><label for="FTP_HOST">FTP server address</label></div><div class="control"><input type="text" id="FTP_HOST" data-key="FTP_HOST" autocomplete="off" autocapitalize="off" spellcheck="false"/></div></div>
+<div class="field"><div class="field-text"><label for="FTP_DIR">FTP folder</label><p class="hint" id="FTP_DIR-hint">Created if it does not exist. Leave empty for the top folder.</p></div><div class="control"><input type="text" id="FTP_DIR" data-key="FTP_DIR" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="FTP_DIR-hint"/></div></div>
+<div class="field is-toggle"><div class="field-text"><label for="FTP_DIR_TREE">Keep the folder structure</label><p class="hint" id="FTP_DIR_TREE-hint">Creates the same folders on the FTP server as on the camera.</p></div><div class="control"><input type="checkbox" role="switch" class="switch" id="FTP_DIR_TREE" data-key="FTP_DIR_TREE" aria-describedby="FTP_DIR_TREE-hint"/></div></div>
+<div class="field"><div class="field-text"><label for="FTP_USERNAME">FTP username</label></div><div class="control"><input type="text" id="FTP_USERNAME" data-key="FTP_USERNAME" autocomplete="off" autocapitalize="off" spellcheck="false"/></div></div>
+<div class="field"><div class="field-text"><label for="FTP_PASSWORD">FTP password</label></div><div class="control"><input type="password" id="FTP_PASSWORD" data-key="FTP_PASSWORD" autocomplete="new-password"/></div></div>
+</div>
+</section>
+<div class="savebar"><p class="savebar-note">Changes take effect after the camera restarts.</p><p id="save-status" class="save-status" role="status"></p><button type="button" class="btn primary" id="button-save">Save changes</button></div>

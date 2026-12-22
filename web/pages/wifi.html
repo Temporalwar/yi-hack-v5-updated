@@ -1,0 +1,10 @@
+<header class="page-head"><div><h1>Wi-Fi</h1><p>Choose the network this camera joins.</p></div><p id="loading-status" class="loading" role="status"></p></header>
+<p class="notice">Check the password carefully. With the wrong one, you will lose access to the camera after it restarts.</p>
+<section class="group"><div class="panel configs-switch">
+<div class="field"><div class="field-text"><label for="WIFI_ESSID">Network</label><p class="hint">Yi 1080p cameras use 2.4 GHz only. A 5 GHz network usually does not appear in this list.</p></div><div class="control"><select id="WIFI_ESSID"><option value="">Searching...</option></select></div></div>
+<p class="hint band-warning" id="band-warning" role="status" hidden>This network uses only 5 GHz or 6 GHz. The camera most likely cannot join it. Turn on 2.4 GHz in your router, or choose another network.</p>
+<div class="field" id="manual-row" hidden><div class="field-text"><label for="WIFI_ESSID_MANUAL">Network name</label></div><div class="control"><input type="text" id="WIFI_ESSID_MANUAL" autocomplete="off" autocapitalize="off" spellcheck="false"/></div></div>
+<div class="field"><div class="field-text"><label for="WIFI_PASSWORD">Password</label><p class="hint">Allowed special characters: \ | ! &quot; $ % &amp; / ( ) ' ? ^ [ ] @ &lt; &gt; , ; . : - _</p></div><div class="control"><input type="password" id="WIFI_PASSWORD" autocomplete="new-password"/></div></div>
+<div class="field"><div class="field-text"><label for="WIFI_PASSWORD2">Repeat password</label></div><div class="control"><input type="password" id="WIFI_PASSWORD2" autocomplete="new-password"/></div></div>
+</div></section>
+<div class="savebar"><p class="savebar-note">Changes take effect after the camera restarts.</p><p id="save-status" class="save-status" role="status"></p><button type="button" class="btn primary" id="button-save">Save changes</button></div>
