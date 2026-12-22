@@ -61,7 +61,11 @@ Shell and CGI bug fixes carried in this fork (see the [release notes](https://gi
 * **CGI input validation** — record-directory names are checked against an allowlist, and the event-deletion scripts now also reject backticks, pipes, redirects, `&` and `/`. The missing `validateDT()` helper was added (timelapse settings were being rejected), and broken `if ! $(validateX ...)` calls were replaced with direct status checks. This also fixed snapshot-to-file and `record.sh` time validation, which silently never worked.
 * **Build checks** — ShellCheck runs on every push and blocks the build if it finds problems.
 
-### Build fixes in v1.5.0
+### Behaviour change for NVRs and Home Assistant
+
+`cgi-bin/snapshot.sh` answers **409 Conflict** when snapshots are turned off. Before, it sent an empty image with a success code. Apps that poll it will now show an error.
+
+### Build fixes in v1.5.1
 
 Earlier builds of the programs below could not work on the camera. This went unnoticed because the archive layout kept them from being used.
 
@@ -93,6 +97,7 @@ The pages the camera serves are maintained in this repository under `web/` and r
 * Network names are always shown as plain text. The upstream pages inserted them as HTML, so a nearby network's name could run code in the browser.
 * Saving is turned off when the current settings could not be read, so a failed load can no longer overwrite them with blanks.
 * Deleting a single clip works again (`eventsfiledel.sh` refused the `/` in every file path), and every delete asks first.
+* When there is no image, the page says why: camera switched off, snapshots turned off, or a restart still needed.
 * The upstream firmware buttons say that they replace this package.
 
 `web/build.sh` joins and compresses the files; `package.sh` runs it. jQuery and the icons come from the 0.4.3 base install.
@@ -115,7 +120,7 @@ Extracting the package never overwrites your settings. The default files are in 
    ```
    The archive contains a single `yi-hack-v5` folder that merges with the one on the card. Up to v1.4.0 the files were packed one level too high, so the camera ignored them. If you installed one of those, delete the leftover `script`, `www`, `etc` and `output` folders from the top of the card.
 
-   If SSH was in use before v1.5.0, also delete `yi-hack-v5/etc/dropbear/dropbear_ecdsa_host_key`. The camera makes a new key at boot, and your SSH client will warn once that the key changed.
+   If SSH was in use before v1.5.1, also delete `yi-hack-v5/etc/dropbear/dropbear_ecdsa_host_key`. The camera makes a new key at boot, and your SSH client will warn once that the key changed.
 4. Insert the card and power on the camera. Do not remove power until it fully reboots.
 
 > **Note:** installing a firmware package from the web UI's Service/Update page flashes the *upstream* baseline and replaces the files in `yi-hack-v5/`. Re-extract this package over the card afterwards to restore the hardened scripts and binaries.

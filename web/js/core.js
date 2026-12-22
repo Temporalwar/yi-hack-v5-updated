@@ -126,6 +126,19 @@ APP.ui = (function ($) {
             });
     }
 
+    // Says why there is no image. snapshot.sh answers 503 when the camera is
+    // switched off and 409 when snapshots are off or waiting for a restart.
+    function snapshotError(sel, xhr, fallback) {
+        var code = xhr && xhr.status, $el = $(sel).empty();
+        function say(before, page, link, after) {
+            $el.append(document.createTextNode(before), $('<a>').attr('href', '?page=' + page).text(link), document.createTextNode(after));
+        }
+        if (code === 503) say('The camera is switched off. ', 'camera_settings', 'Turn it on under Camera', '.');
+        else if (code === 409 && /"restart"/.test(xhr.responseText)) say('Snapshots are on, but the camera has not restarted yet. ', 'maintenance', 'Restart it under Maintenance', '.');
+        else if (code === 409) say('Snapshots are turned off. ', 'configurations', 'Turn them on under System', ', then restart the camera.');
+        else $el.text(fallback);
+    }
+
     // Waits for a restart: only reports success after the camera has gone
     // offline once, or after a minute if the outage was too short to notice.
     function waitForBoot(onStatus) {
@@ -146,7 +159,7 @@ APP.ui = (function ($) {
     }
 
     return { esc: esc, status: status, fill: fill, collect: collect, load: load, post: post, saving: saving,
-        copy: copy, duration: duration, snapshot: snapshot, waitForBoot: waitForBoot, setSelect: setSelect };
+        copy: copy, duration: duration, snapshot: snapshot, snapshotError: snapshotError, waitForBoot: waitForBoot, setSelect: setSelect };
 })(jQuery);
 
 APP.shell = (function ($) {

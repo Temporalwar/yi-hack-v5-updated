@@ -48,7 +48,7 @@
             }, function (xhr) {
                 document.getElementById('live').hidden = true;
                 $('#live-time').text('');
-                $('#live-msg').text(xhr && xhr.status === 503 ? 'The camera is switched off. Turn it on under Camera.' : 'No image available. Try Refresh.');
+                ui.snapshotError('#live-msg', xhr, 'No image available. Try Refresh.');
                 return $.Deferred().resolve();
             }).always(function () { busy = false; });
         }
@@ -103,7 +103,7 @@
                 $('#shot-time').text('');
                 img.hidden = true;
                 $('#shot-save').prop('hidden', true);
-                $('#shot-msg').text(xhr && xhr.status === 503 ? 'The camera is switched off. Turn it on under Camera.' : 'No snapshot. If this keeps happening, turn on the swap file under System.');
+                ui.snapshotError('#shot-msg', xhr, 'No snapshot. If this keeps happening, turn on the swap file under System.');
             }).always(function () { $('#shot-take').prop('disabled', false); });
         }
         $('#shot-take').on('click', take);
@@ -111,11 +111,15 @@
     } };
 
     APP.ptz = { init: function () {
+        var stopped = false;
         function image() {
             if (document.hidden) return setTimeout(image, 2000);
-            ui.snapshot(document.getElementById('live'), 'res=low').then(function () { $('#live-msg').text(''); }, function () {
-                $('#live-msg').text('No image available.');
-            }).always(function () { setTimeout(image, 3000); });
+            ui.snapshot(document.getElementById('live'), 'res=low').then(function () { $('#live-msg').text(''); }, function (xhr) {
+                document.getElementById('live').hidden = true;
+                ui.snapshotError('#live-msg', xhr, 'No image available.');
+                // Snapshots stay off until a restart, so asking again is pointless.
+                if (xhr && xhr.status === 409) stopped = true;
+            }).always(function () { if (!stopped) setTimeout(image, 3000); });
         }
         function call(btn, query, done, message) {
             $(btn).prop('disabled', true);
