@@ -1,0 +1,64 @@
+<header class="page-head"><div><h1>MQTT</h1><p>Publishes motion and sound events to your MQTT broker. For Home Assistant discovery, see <a href="?page=mqtt_adv">MQTT discovery</a>.</p></div><p id="loading-status" class="loading" role="status"></p></header>
+<section class="group">
+<div class="group-head"><h2>General</h2></div>
+<div class="panel configs-switch">
+<div class="field is-toggle"><div class="field-text"><label for="enable-mqtt">MQTT enabled</label></div><div class="control"><input type="checkbox" role="switch" class="switch" id="enable-mqtt" data-key="MQTT"/></div></div>
+<div class="field"><div class="field-text"><label for="MQTT_IP">Broker address</label></div><div class="control"><input type="text" id="MQTT_IP" data-key="MQTT_IP" autocomplete="off" autocapitalize="off" spellcheck="false"/></div></div>
+<div class="field"><div class="field-text"><label for="MQTT_PORT">Broker port</label></div><div class="control"><input type="text" id="MQTT_PORT" data-key="MQTT_PORT" placeholder="1883" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false"/></div></div>
+<div class="field"><div class="field-text"><label for="MQTT_CLIENT_ID">Client ID</label><p class="hint" id="MQTT_CLIENT_ID-hint">Must be unique on your broker.</p></div><div class="control"><input type="text" id="MQTT_CLIENT_ID" data-key="MQTT_CLIENT_ID" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="MQTT_CLIENT_ID-hint"/></div></div>
+</div>
+</section>
+<section class="group">
+<div class="group-head"><h2>Broker sign-in</h2></div>
+<div class="panel configs-switch">
+<div class="field"><div class="field-text"><label for="MQTT_USER">Username</label></div><div class="control"><input type="text" id="MQTT_USER" data-key="MQTT_USER" autocomplete="off" autocapitalize="off" spellcheck="false"/></div></div>
+<div class="field"><div class="field-text"><label for="MQTT_PASSWORD">Password</label></div><div class="control"><input type="password" id="MQTT_PASSWORD" data-key="MQTT_PASSWORD" autocomplete="new-password"/></div></div>
+</div>
+</section>
+<section class="group">
+<div class="group-head"><h2>Topics</h2></div>
+<div class="panel configs-switch">
+<div class="field"><div class="field-text"><label for="MQTT_PREFIX">Topic prefix</label><p class="hint" id="MQTT_PREFIX-hint">Topics are published as prefix/suffix, for example yicam/motion.</p></div><div class="control"><input type="text" id="MQTT_PREFIX" data-key="MQTT_PREFIX" placeholder="yicam" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="MQTT_PREFIX-hint"/></div></div>
+</div>
+</section>
+<section class="group">
+<div class="group-head"><h2>Birth and will messages</h2></div>
+<div class="panel configs-switch">
+<div class="field"><div class="field-text"><label for="topic_birth_will">Birth/Will Topic Suffix</label></div><div class="control"><input type="text" id="topic_birth_will" data-key="TOPIC_BIRTH_WILL" autocomplete="off" autocapitalize="off" spellcheck="false"/></div></div>
+<div class="field"><div class="field-text"><label for="birth_msg">Birth Message</label></div><div class="control"><input type="text" id="birth_msg" data-key="BIRTH_MSG" autocomplete="off" autocapitalize="off" spellcheck="false"/></div></div>
+<div class="field"><div class="field-text"><label for="will_msg">Will Message</label></div><div class="control"><input type="text" id="will_msg" data-key="WILL_MSG" autocomplete="off" autocapitalize="off" spellcheck="false"/></div></div>
+</div>
+</section>
+<section class="group">
+<div class="group-head"><h2>Motion</h2></div>
+<div class="panel configs-switch">
+<div class="field"><div class="field-text"><label for="topic_motion">Topic Suffix</label></div><div class="control"><input type="text" id="topic_motion" data-key="TOPIC_MOTION" autocomplete="off" autocapitalize="off" spellcheck="false"/></div></div>
+<div class="field"><div class="field-text"><label for="motion_start_msg">Motion Start Message</label></div><div class="control"><input type="text" id="motion_start_msg" data-key="MOTION_START_MSG" autocomplete="off" autocapitalize="off" spellcheck="false"/></div></div>
+<div class="field"><div class="field-text"><label for="motion_stop_msg">Motion Stop Message</label></div><div class="control"><input type="text" id="motion_stop_msg" data-key="MOTION_STOP_MSG" autocomplete="off" autocapitalize="off" spellcheck="false"/></div></div>
+<div class="field"><div class="field-text"><label for="baby_crying_msg">Baby Crying Message</label></div><div class="control"><input type="text" id="baby_crying_msg" data-key="BABY_CRYING_MSG" autocomplete="off" autocapitalize="off" spellcheck="false"/></div></div>
+<div class="field"><div class="field-text"><label for="topic_motion_image">Topic Suffix for jpeg image</label><p class="hint" id="topic_motion_image-hint">A raw jpeg image is sent to this topic when a motion is detected.</p></div><div class="control"><input type="text" id="topic_motion_image" data-key="TOPIC_MOTION_IMAGE" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="topic_motion_image-hint"/></div></div>
+<div class="field"><div class="field-text"><label for="motion_image_delay">Delay between motion detection and snapshot (s)</label></div><div class="control"><input type="text" id="motion_image_delay" data-key="MOTION_IMAGE_DELAY" autocomplete="off" autocapitalize="off" spellcheck="false"/></div></div>
+<div class="field"><div class="field-text"><label for="topic_motion_files">Topic Suffix for video list message</label></div><div class="control"><input type="text" id="topic_motion_files" data-key="TOPIC_MOTION_FILES" autocomplete="off" autocapitalize="off" spellcheck="false"/></div></div>
+</div>
+</section>
+<section class="group">
+<div class="group-head"><h2>Sound detection</h2></div>
+<div class="panel configs-switch">
+<div class="field"><div class="field-text"><label for="topic_sound_detection">Topic Suffix</label></div><div class="control"><input type="text" id="topic_sound_detection" data-key="TOPIC_SOUND_DETECTION" autocomplete="off" autocapitalize="off" spellcheck="false"/></div></div>
+<div class="field"><div class="field-text"><label for="sound_detection_msg">Sound Detection Message</label></div><div class="control"><input type="text" id="sound_detection_msg" data-key="SOUND_DETECTION_MSG" autocomplete="off" autocapitalize="off" spellcheck="false"/></div></div>
+</div>
+</section>
+<section class="group">
+<div class="group-head"><h2>Advanced</h2></div>
+<div class="panel configs-switch">
+<div class="field"><div class="field-text"><label for="MQTT_KEEPALIVE">Keepalive</label><p class="hint" id="MQTT_KEEPALIVE-hint">Seconds between checks that the broker connection is still open.</p></div><div class="control"><input type="text" id="MQTT_KEEPALIVE" data-key="MQTT_KEEPALIVE" placeholder="120" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="MQTT_KEEPALIVE-hint"/></div></div>
+<div class="field"><div class="field-text"><label for="MQTT_QOS">QoS</label><p class="hint" id="MQTT_QOS-hint">0 = at most once, 1 = at least once, 2 = exactly once.</p></div><div class="control"><input type="text" id="MQTT_QOS" data-key="MQTT_QOS" placeholder="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="MQTT_QOS-hint"/></div></div>
+<div class="field"><div class="field-text"><label for="MQTT_RETAIN_BIRTH_WILL">Keep last birth and will messages</label><p class="hint" id="MQTT_RETAIN_BIRTH_WILL-hint">1 keeps the last message on the broker for new subscribers, 0 does not.</p></div><div class="control"><input type="text" id="MQTT_RETAIN_BIRTH_WILL" data-key="MQTT_RETAIN_BIRTH_WILL" placeholder="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="MQTT_RETAIN_BIRTH_WILL-hint"/></div></div>
+<div class="field"><div class="field-text"><label for="MQTT_RETAIN_MOTION">Keep last motion message</label><p class="hint" id="MQTT_RETAIN_MOTION-hint">1 keeps the last message on the broker for new subscribers, 0 does not.</p></div><div class="control"><input type="text" id="MQTT_RETAIN_MOTION" data-key="MQTT_RETAIN_MOTION" placeholder="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="MQTT_RETAIN_MOTION-hint"/></div></div>
+<div class="field"><div class="field-text"><label for="MQTT_RETAIN_MOTION_IMAGE">Keep last motion image message</label><p class="hint" id="MQTT_RETAIN_MOTION_IMAGE-hint">1 keeps the last message on the broker for new subscribers, 0 does not.</p></div><div class="control"><input type="text" id="MQTT_RETAIN_MOTION_IMAGE" data-key="MQTT_RETAIN_MOTION_IMAGE" placeholder="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="MQTT_RETAIN_MOTION_IMAGE-hint"/></div></div>
+<div class="field"><div class="field-text"><label for="MQTT_RETAIN_MOTION_FILES">Keep last video list message</label><p class="hint" id="MQTT_RETAIN_MOTION_FILES-hint">1 keeps the last message on the broker for new subscribers, 0 does not.</p></div><div class="control"><input type="text" id="MQTT_RETAIN_MOTION_FILES" data-key="MQTT_RETAIN_MOTION_FILES" placeholder="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="MQTT_RETAIN_MOTION_FILES-hint"/></div></div>
+<div class="field"><div class="field-text"><label for="MQTT_RETAIN_SOUND_DETECTION">Keep last sound detection message</label><p class="hint" id="MQTT_RETAIN_SOUND_DETECTION-hint">1 keeps the last message on the broker for new subscribers, 0 does not.</p></div><div class="control"><input type="text" id="MQTT_RETAIN_SOUND_DETECTION" data-key="MQTT_RETAIN_SOUND_DETECTION" placeholder="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="MQTT_RETAIN_SOUND_DETECTION-hint"/></div></div>
+<div class="field"><div class="field-text"><label for="MQTT_RETAIN_BABY_CRYING">Keep last baby crying message</label><p class="hint" id="MQTT_RETAIN_BABY_CRYING-hint">1 keeps the last message on the broker for new subscribers, 0 does not.</p></div><div class="control"><input type="text" id="MQTT_RETAIN_BABY_CRYING" data-key="MQTT_RETAIN_BABY_CRYING" placeholder="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="MQTT_RETAIN_BABY_CRYING-hint"/></div></div>
+</div>
+</section>
+<div class="savebar"><p class="savebar-note">Changes take effect after the camera restarts.</p><p id="save-status" class="save-status" role="status"></p><button type="button" class="btn primary" id="button-save">Save changes</button></div>

@@ -1,0 +1,22 @@
+<header class="page-head"><div><h1>Pan and tilt</h1><p>Move the camera and save positions you use often.</p></div></header>
+<p class="notice" id="ptz_unavailable" hidden>This camera model cannot pan or tilt.</p>
+<div id="ptz_main" hidden>
+<div class="overview">
+<section class="viewer" aria-label="Camera image"><div class="viewer-frame"><img id="live" alt="Latest camera image" hidden/><p id="live-msg" role="status">Loading image...</p></div>
+<div class="viewer-bar"><span class="when">The image follows a few seconds behind.</span></div></section>
+<div class="panel pad" role="group" aria-label="Move camera">
+<button type="button" class="btn" data-dir="up" aria-label="Up"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
+<button type="button" class="btn" data-dir="left" aria-label="Left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button type="button" class="btn" data-dir="right" aria-label="Right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<button type="button" class="btn" data-dir="down" aria-label="Down"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+</div>
+</div>
+<section class="group">
+<div class="group-head"><h2>Saved positions</h2></div>
+<div class="panel">
+<div class="field"><div class="field-text"><label for="preset">Position</label></div><div class="control"><select id="preset"></select></div></div>
+<div class="field"><div class="field-text"><p class="result" id="ptz-status" role="status"></p></div><div class="btns"><button type="button" class="btn primary" id="button-goto">Go to position</button><button type="button" class="btn" id="button-del">Delete</button><button type="button" class="btn danger" id="button-del-all">Delete all</button></div></div>
+<div class="field"><div class="field-text"><label for="PRESET_NAME">Save the current position</label><p class="hint">Letters, numbers, - and _ only.</p></div><div class="with-btn"><input type="text" id="PRESET_NAME" placeholder="driveway" autocomplete="off" autocapitalize="off"/><button type="button" class="btn" id="button-add">Save</button></div></div>
+</div>
+</section>
+</div>

@@ -72,6 +72,19 @@ As of v1.4.0 the scripts, CGI files and default configs track upstream `alienate
 
 > **These scripts expect the 0.4.3 base install.** Several of the fixes above call binaries that ship in the base package (`ipc_cmd`, `mqttv4`, `wsd_simple_server`, `rRTSPServer`). Install the upstream 0.4.3 baseline first (Deploy step 1), then extract this package over it.
 
+### Web interface
+
+The pages the camera serves are maintained in this repository under `web/` and replace the upstream ones:
+
+* Works on phones, by keyboard and with screen readers. Light and dark themes.
+* The overview shows a current image, Wi-Fi, SD card and memory levels, and stream links to copy.
+* Network names are always shown as plain text. The upstream pages inserted them as HTML, so a nearby network's name could run code in the browser.
+* Saving is turned off when the current settings could not be read, so a failed load can no longer overwrite them with blanks.
+* Deleting a single clip works again (`eventsfiledel.sh` refused the `/` in every file path), and every delete asks first.
+* The upstream firmware buttons say that they replace this package.
+
+`web/build.sh` joins and compresses the files into `www/`; CI runs it before packaging. jQuery and the icons come from the 0.4.3 base install.
+
 ### Default config templates
 
 `etc/camera.conf` ships with the AI/detection keys present and enabled (`MOTION_DETECTION`, `AI_HUMAN_DETECTION`, `AI_VEHICLE_DETECTION`, `AI_ANIMAL_DETECTION`, `FACE_DETECTION`, `MOTION_TRACKING`, `CRUISE`).

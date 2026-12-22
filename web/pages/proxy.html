@@ -1,0 +1,8 @@
+<header class="page-head"><div><h1>Proxy</h1><p>Sends camera traffic through proxychains. Turn it on under <a href="?page=configurations">System</a>.</p></div><p id="loading-status" class="loading" role="status"></p></header>
+<section class="group"><div class="panel configs-switch">
+<div class="field"><div class="field-text"><label for="PROXYCHAINS_SERVERS">Proxy servers</label><p class="hint">Separate servers with semicolons, for example: socks4 1.2.3.4 4080;socks4 5.6.7.8 8080</p></div><div class="control"><input type="text" class="mono" id="PROXYCHAINS_SERVERS" data-key="PROXYCHAINS_SERVERS" autocomplete="off" autocapitalize="off" spellcheck="false"/></div></div>
+</div></section>
+<section class="group"><div class="group-head"><h2>Connection test</h2><p>Compares the connection with and without the proxy. Save your changes first.</p></div>
+<div class="panel"><div class="field"><p class="result" id="test-status" role="status"></p><div><button type="button" class="btn" id="button-test-proxy">Run test</button></div></div>
+<div class="pair"><div><label for="TEST_WITHOUT_PROXY">Without proxy</label><textarea id="TEST_WITHOUT_PROXY" rows="10" readonly></textarea></div><div><label for="TEST_WITH_PROXY">With proxy</label><textarea id="TEST_WITH_PROXY" rows="10" readonly></textarea></div></div></div></section>
+<div class="savebar"><p class="savebar-note">Changes take effect after the camera restarts.</p><p id="save-status" class="save-status" role="status"></p><button type="button" class="btn primary" id="button-save">Save changes</button></div>

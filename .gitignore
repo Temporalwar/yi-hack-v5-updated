@@ -3,3 +3,7 @@ staging/
 output/
 downloads/
 _lessons_learned_backup/
+
+# Built by web/build.sh
+www/**/*.gz
+www/*.gz
