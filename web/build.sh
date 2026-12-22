@@ -11,6 +11,7 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 SRC="$ROOT/web"
 OUT=${1:-$ROOT/www}
 VERSION=$(tr -d '[:space:]' < "$ROOT/version")
+[ -n "$VERSION" ] || { echo "ERROR: the version file is empty" >&2; exit 1; }
 
 # $1 = output path, rest = input files
 pack()

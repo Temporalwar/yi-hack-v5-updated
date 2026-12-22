@@ -7,6 +7,11 @@
     APP.status = { init: function () {
         var auto = false, busy = false, timer;
 
+        function band(freq) {
+            var f = parseFloat(freq);
+            return f >= 2.4 && f < 2.5 ? ' (2.4 GHz)' : f >= 4.9 && f < 5.925 ? ' (5 GHz)' : '';
+        }
+
         function meter(id, pct, lowAt) {
             pct = Math.max(0, Math.min(100, pct || 0));
             $(id).toggleClass('low', pct < lowAt).find('i').css('width', pct + '%');
@@ -16,7 +21,7 @@
             return $.ajax({ url: 'cgi-bin/status.json', dataType: 'json', cache: false }).done(function (d) {
                 ['hostname', 'fw_version', 'basefw_version', 'home_version', 'model_suffix', 'hardware_id', 'serial_number',
                     'local_time', 'load_avg', 'local_ip', 'netmask', 'gateway', 'mac_addr'].forEach(function (k) { $('#' + k).text(d[k] || '-'); });
-                $('#wlan_essid').empty().append(document.createTextNode((d.wlan_essid || 'Not connected') + ' '), $('<a href="?page=wifi">').text('Change'));
+                $('#wlan_essid').empty().append(document.createTextNode((d.wlan_essid || 'Not connected') + band(d.wlan_freq) + ' '), $('<a href="?page=wifi">').text('Change'));
                 $('#ptz').text(d.ptz === 'yes' ? 'Supported' : 'Not supported');
                 $('#uptime').text(ui.duration(parseFloat(d.uptime)));
                 var free = parseInt(d.free_memory, 10), total = parseInt(d.total_memory, 10);

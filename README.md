@@ -34,19 +34,21 @@ All bundled binaries are cross-compiled for `arm-hisiv300-linux` (ARMv5te, uClib
 | Package | Updated to | Why this version |
 | :--- | :--- | :--- |
 | **OpenSSL** | **3.5.10 (LTS)** | Replaces EOL 1.1.x. Moved from the 3.3.x branch (upstream support ended April 2026) to the 3.5 LTS branch, supported until April 2030. Includes the 3.5.7 fixes (CVE-2026-45447, a High-severity use-after-free in `PKCS7_verify()`; CVE-2026-34182, CVE-2026-34183, CVE-2026-42764), the 3.5.8 fixes (three Moderate), a High-severity fix in 3.5.9 (CVE-2026-84782), and the Low-severity fixes in 3.5.10. |
-| **curl** | **8.23.0** | Replaces an old development snapshot. The newest release when last checked; curl's vulnerability list showed no published CVEs affecting it, versus 33 affecting 8.21.0. Includes the fix for CVE-2026-8932 (Low severity: libcurl could reuse a connection after client-certificate options changed; present since curl 7.7). |
-| **dropbear** | **2026.94** | Replaces the 2018-era build. Fixes CVE-2025-14282 (in multi-user mode, Unix-socket forwardings ran as root; fixed in 2025.89) and includes the later security and bugfix releases 2026.90 to 2026.94, among them an out-of-bounds read fix in login-record handling (2026.93). |
-| **cJSON** | **1.7.18** | Lightweight JSON library used by the firmware tooling. |
-| **mosquitto** | **1.6.15** | Pinned to the **pure-C 1.6.x line**. Mosquitto 2.x failed to link against uClibc and has a heavier footprint; 1.6.15 links cleanly with `WITH_MEMORY_TRACKING=no` and keeps memory use low on the camera. |
-| **pure-ftpd** | **1.0.54** | Current stable release. |
-| **libfuse3** | **3.16.2** | Last version verified to build in this image. 3.18.x has not been tested since the build image moved to Meson 0.60 or newer, so it may now build; that is an open follow-up. |
+| **curl** | **8.24.0** | Replaces the base install's 7.86 development snapshot. 8.24.0 (9 December 2026) fixes a group of Low-severity CVEs present in 8.23.0. |
+| **dropbear** | **2026.95** | Replaces 2018.76. 2026.95 (9 December 2026) fixes CVE-2026-146431: a timing leak in ECDSA signing that can expose the private host key, with only about 1,300 to 2,000 signatures needed on 32-bit devices for P-256 keys. Also includes CVE-2025-14282 and the later 2026.x fixes. |
+| **jq** | **1.8.2** | Replaces 1.6, which parses every settings save. Fixes the 2026 jq CVEs, including CVE-2026-54679 (buffer overrun on 32-bit systems, fixed only in 1.8.2). |
+| **mosquitto** | **2.0.23** | Client library, `mosquitto_pub` and `mosquitto_sub`; replaces 1.5.8. Fixes CVE-2024-10525 (a malicious broker could corrupt client memory; affects 1.3.2 to 2.0.18, so the 1.6.15 used before was affected). Built without TLS, because nothing on the camera can turn it on. |
+| **pure-ftpd** | **1.0.55** | Current stable release. |
+| **libfuse3** | **3.16.2** | Not used by any program on the camera at present. The 2026 libfuse CVEs (CVE-2026-33150, CVE-2026-33179) affect only 3.18.0 and 3.18.1. |
 
-> CVE IDs and fixed versions were checked against the vendors' own advisories (OpenSSL, curl, and the Debian security tracker for Dropbear) in December 2026. Re-check them before each release. Mosquitto 2.x did not cross-compile cleanly for ARMv5te/uClibc in earlier attempts, so mosquitto stays on the final 1.6.x release; the other pins are the newest versions confirmed to build.
+> Versions and CVEs were last checked on 22 December 2026. Re-check them before each release. cJSON was removed: nothing on the camera used it, and its newest release (1.7.19) has unpatched CVEs.
+>
+> **Not covered by this package:** BusyBox 1.36.1 (shell and web server) and the stock Yi programs are in the camera's flash, not on the SD card. BusyBox has open CVEs, some without a fixed release. `fw_upgrade.sh` works around CVE-2026-157324. Keep the camera off the internet and set a username and password.
 
 ---
 ## What's Fixed
 
-Shell and CGI bug fixes carried in this fork (see the [v1.4.1 release notes](https://github.com/Temporalwar/yi-hack-v5-updated/releases/tag/v1.4.1) for the full changelog):
+Shell and CGI bug fixes carried in this fork (see the [release notes](https://github.com/Temporalwar/yi-hack-v5-updated/releases) for the full changelog):
 
 * **Cron overwrite bugs** — several scripts used `>` (overwrite) instead of `>>` when writing crontab entries, so only the last entry survived. Fixed in `system.sh` and `mqtt_advertise/startup.sh`.
 * **RTSP watchdog** — `wd_rtsp.sh` used the wrong port variable, so locked-stream recovery never triggered. Fixed.
@@ -58,6 +60,15 @@ Shell and CGI bug fixes carried in this fork (see the [v1.4.1 release notes](htt
 * **Update checker** — `check_update.sh` now queries this repository's releases (it was checking the upstream project) and verifies TLS certificates instead of running `wget --no-check-certificate`.
 * **CGI input validation** — record-directory names are checked against an allowlist, and the event-deletion scripts now also reject backticks, pipes, redirects, `&` and `/`. The missing `validateDT()` helper was added (timelapse settings were being rejected), and broken `if ! $(validateX ...)` calls were replaced with direct status checks. This also fixed snapshot-to-file and `record.sh` time validation, which silently never worked.
 * **Build checks** — ShellCheck runs on every push and blocks the build if it finds problems.
+
+### Build fixes in v1.5.0
+
+Earlier builds of the programs below could not work on the camera. This went unnoticed because the archive layout kept them from being used.
+
+* **All programs** needed `libatomic.so.1`, which the camera does not have, so none of them started.
+* **dropbear** refused every login (`DROPBEAR_SVR_MULTIUSER 0` needs a special kernel) and looked for its keys in `/etc/dropbear` instead of on the SD card.
+* **curl** hung on every request, because this uClibc ignores the `eventfd` flags.
+* **Libraries** were packed as symlinks, which a FAT32 card cannot store.
 
 ### Synced with upstream 0.4.3
 
@@ -78,16 +89,19 @@ The pages the camera serves are maintained in this repository under `web/` and r
 
 * Works on phones, by keyboard and with screen readers. Light and dark themes.
 * The overview shows a current image, Wi-Fi, SD card and memory levels, and stream links to copy.
+* The Wi-Fi page shows each network's band (2.4 GHz or 5 GHz) and signal, and warns when a network has no 2.4 GHz. These cameras have 2.4 GHz radios.
 * Network names are always shown as plain text. The upstream pages inserted them as HTML, so a nearby network's name could run code in the browser.
 * Saving is turned off when the current settings could not be read, so a failed load can no longer overwrite them with blanks.
 * Deleting a single clip works again (`eventsfiledel.sh` refused the `/` in every file path), and every delete asks first.
 * The upstream firmware buttons say that they replace this package.
 
-`web/build.sh` joins and compresses the files into `www/`; CI runs it before packaging. jQuery and the icons come from the 0.4.3 base install.
+`web/build.sh` joins and compresses the files; `package.sh` runs it. jQuery and the icons come from the 0.4.3 base install.
 
 ### Default config templates
 
-`etc/camera.conf` ships with the AI/detection keys present and enabled (`MOTION_DETECTION`, `AI_HUMAN_DETECTION`, `AI_VEHICLE_DETECTION`, `AI_ANIMAL_DETECTION`, `FACE_DETECTION`, `MOTION_TRACKING`, `CRUISE`).
+Extracting the package never overwrites your settings. The default files are in `etc/templates/` for reference; the camera adds missing keys at boot.
+
+`camera.conf` ships with the AI/detection keys present and enabled (`MOTION_DETECTION`, `AI_HUMAN_DETECTION`, `AI_VEHICLE_DETECTION`, `AI_ANIMAL_DETECTION`, `FACE_DETECTION`, `MOTION_TRACKING`, `CRUISE`).
 
 ---
 
@@ -99,6 +113,9 @@ The pages the camera serves are maintained in this repository under `web/` and r
    ```bash
    tar -xzf yi-hack-v5-updated.tar.gz -C /path/to/sdcard/
    ```
+   The archive contains a single `yi-hack-v5` folder that merges with the one on the card. Up to v1.4.0 the files were packed one level too high, so the camera ignored them. If you installed one of those, delete the leftover `script`, `www`, `etc` and `output` folders from the top of the card.
+
+   If SSH was in use before v1.5.0, also delete `yi-hack-v5/etc/dropbear/dropbear_ecdsa_host_key`. The camera makes a new key at boot, and your SSH client will warn once that the key changed.
 4. Insert the card and power on the camera. Do not remove power until it fully reboots.
 
 > **Note:** installing a firmware package from the web UI's Service/Update page flashes the *upstream* baseline and replaces the files in `yi-hack-v5/`. Re-extract this package over the card afterwards to restore the hardened scripts and binaries.
@@ -121,7 +138,7 @@ docker build -t yi-hack-builder .
 docker run --rm -v "$PWD/output:/build/output" yi-hack-builder
 ```
 
-The cross-compiled binaries land in `./output/`.
+The cross-compiled binaries land in `./output/`. Run `./package.sh` to pack them for the SD card. It fails if a program needs a library the camera does not have.
 
 ---
 

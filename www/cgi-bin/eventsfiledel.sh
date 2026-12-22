@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# 1.1.0
+# 1.5.0
 
 # Accept only machine-generated names, e.g. 2026Y07M03D14H/05M00S.mp4 or
 # 2026Y07M03D14H/05M00S60.mp4. Anything else (.., extra slashes, wildcards,

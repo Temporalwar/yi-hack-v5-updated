@@ -1,0 +1,11 @@
+--- a/lib/thread_mosq.c
++++ b/lib/thread_mosq.c
+@@ -42,7 +42,7 @@
+ 	if(!mosq || mosq->threaded != mosq_ts_none) return MOSQ_ERR_INVAL;
+ 
+ 	if(!COMPAT_pthread_create(&mosq->thread_id, NULL, mosquitto__thread_main, mosq)){
+-#if defined(__linux__)
++#if defined(__linux__) && !defined(__UCLIBC__)
+ 		pthread_setname_np(mosq->thread_id, "mosquitto loop");
+ #elif defined(__NetBSD__)
+ 		pthread_setname_np(mosq->thread_id, "%s", "mosquitto loop");

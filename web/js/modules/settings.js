@@ -69,20 +69,64 @@
         });
     } };
 
+    // iwlist writes unusual bytes in network names as \xNN. Turn them back
+    // into text, so names with accents or emoji display and save correctly.
+    function decodeName(raw) {
+        var bytes = [];
+        for (var i = 0; i < raw.length; i++) {
+            var m = /^\\x([0-9A-Fa-f]{2})/.exec(raw.substr(i, 4));
+            if (m) { bytes.push(parseInt(m[1], 16)); i += 3; }
+            else Array.prototype.push.apply(bytes, Array.from(new TextEncoder().encode(raw[i])));
+        }
+        return new TextDecoder().decode(new Uint8Array(bytes));
+    }
+
+    // One row per name. Routers often use the same name on both bands, and
+    // the camera only stores the name, so those are joined.
+    function byName(networks) {
+        var seen = {}, list = [];
+        networks.forEach(function (n) {
+            var name = decodeName(n.name), key = '$' + name;
+            if (!name) return;
+            if (!seen[key]) { seen[key] = { name: name, bands: [], signal: -1 }; list.push(seen[key]); }
+            if (n.band && seen[key].bands.indexOf(n.band) < 0) seen[key].bands.push(n.band);
+            seen[key].signal = Math.max(seen[key].signal, n.signal === '' ? -1 : Number(n.signal));
+        });
+        list.forEach(function (n) {
+            n.bands.sort();
+            n.usable = !n.bands.length || n.bands.indexOf('2.4') >= 0;
+        });
+        return list.sort(function (a, b) { return b.usable - a.usable || b.signal - a.signal || a.name.localeCompare(b.name); });
+    }
+
+    function label(n) {
+        var parts = [];
+        if (n.bands.length) parts.push(n.bands.map(function (b) { return b + ' GHz'; }).join(' and '));
+        if (n.signal >= 0) parts.push(n.signal >= 70 ? 'strong signal' : n.signal >= 40 ? 'fair signal' : 'weak signal');
+        return n.name + (parts.length ? ' (' + parts.join(', ') + ')' : '');
+    }
+
     APP.wifi = { init: function () {
         ui.status('#loading-status', 'Searching for networks...');
-        var $list = $('#WIFI_ESSID');
-        function manual() { $('#manual-row').prop('hidden', $list.val() !== '\u0000other'); }
-        function show(names) {
+        var $list = $('#WIFI_ESSID'), usable = {};
+        function manual() {
+            var v = $list.val();
+            $('#manual-row').prop('hidden', v !== '\u0000other');
+            $('#band-warning').prop('hidden', usable['$' + v] !== false);
+        }
+        function show(networks) {
             // Network names come from anyone nearby, so they are only ever set as text.
             $list.empty();
-            names.forEach(function (n) { if (n) $list.append($('<option>').val(n).text(n)); });
+            byName(networks).forEach(function (n) {
+                usable['$' + n.name] = n.usable;
+                $list.append($('<option>').val(n.name).text(label(n)));
+            });
             $list.append($('<option>').val('\u0000other').text('Other network...'));
             manual();
         }
         $.ajax({ url: 'cgi-bin/wifi.sh?action=scan', dataType: 'json' }).done(function (data) {
             ui.status('#loading-status', '');
-            show(data.wifi || []);
+            show(data.networks || []);
         }).fail(function () {
             ui.status('#loading-status', 'Could not search for networks. Type the name instead.', true);
             show([]);

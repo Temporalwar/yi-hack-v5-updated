@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# 1.1.0
+# 1.5.0
 
 YI_HACK_PREFIX="/tmp/sd/yi-hack-v5"
 MODEL_SUFFIX=`cat /home/app/.camver`
@@ -43,6 +43,9 @@ ver_gt()
 }
 
 export PATH=/usr/bin:/usr/sbin:/bin:/sbin:/home/base/tools:/home/app/localbin:/home/base:/tmp/sd/yi-hack-v5/bin:/tmp/sd/yi-hack-v5/sbin:/tmp/sd/yi-hack-v5/usr/bin:/tmp/sd/yi-hack-v5/usr/sbin
+# BusyBox httpd turns a "Proxy:" request header into HTTP_PROXY for CGI
+# scripts (CVE-2026-157324). Never let a visitor choose the download proxy.
+unset HTTP_PROXY HTTPS_PROXY http_proxy https_proxy
 export LD_LIBRARY_PATH=/lib:/usr/lib:/home/lib:/home/qigan/lib:/home/app/locallib:/tmp/sd:/tmp/sd/gdb:/tmp/sd/yi-hack-v5/lib
 
 
