@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# 0.4.3
+# 0.4.5
 
 CONF_FILE="etc/system.conf"
 
@@ -106,6 +106,20 @@ fi
 # Always update cloudAPI and cloudAPI_fake from the SD card to flash
 cp -f $YI_HACK_PREFIX/script/cloudAPI /home/app/
 cp -f $YI_HACK_PREFIX/script/cloudAPI_fake /home/app/
+
+# Update default.script if necessary. It runs from /home/app (the udhcpc -s
+# target), which is only written at first install, so package upgrades would
+# never propagate changes to it otherwise.
+if [ -f /home/app/script/default.script ]; then
+    if [ "$(md5sum $YI_HACK_PREFIX/script/default.script | cut -d' ' -f1)" != \
+         "$(md5sum /home/app/script/default.script | cut -d' ' -f1)" ]; then
+        cp -f $YI_HACK_PREFIX/script/default.script /home/app/script/
+    fi
+    # Belt and braces: on the first boot after an upgrade the first DHCP
+    # event already ran the old script; mirror what it wrote so hostname
+    # resolution (ntpd) works this boot without waiting for the next event.
+    [ -f /tmp/resolv.conf ] && cp /tmp/resolv.conf /etc/resolv.conf 2>/dev/null
+fi
 
 # Manual Wi-Fi config
 if [ -f /tmp/sd/recover/configure_wifi.cfg ]; then
@@ -215,6 +229,28 @@ if [[ $(get_config NTPD) == "yes" ]] ; then
     sleep 5 && ntpd -p "$(get_config NTP_SERVER)" &
 fi
 
+# Before the Yi apps start: a firmware update started from the Yi App must not
+# overwrite the hack. Nothing is written to the flash, so "no" undoes it on reboot.
+if [[ $(get_config BLOCK_YI_OTA) == "yes" ]] ; then
+    if [ -f /home/app/upgrade_firmware ] && [ -f $YI_HACK_PREFIX/script/upgrade_firmware_blocked ]; then
+        mount --bind $YI_HACK_PREFIX/script/upgrade_firmware_blocked /home/app/upgrade_firmware
+    fi
+    # A directory with the update file name keeps the package off the SD
+    # shortcut: home_h30m is the yi_outdoor name, other models rely on the bind mount only
+    [ -d /tmp/sd/home_h30m ] || { rm -f /tmp/sd/home_h30m; mkdir /tmp/sd/home_h30m; }
+else
+    rmdir /tmp/sd/home_h30m 2>/dev/null
+fi
+
+# Speaker audio control (must run before the camera app is started)
+if [[ $(get_config SPEAKER_AUDIO) == "no" ]] ; then
+    if [ -f /home/app/audio_file/alarm_ring.aac ]; then
+        touch /tmp/alarm_ring.aac
+        mount -o bind /tmp/alarm_ring.aac /home/app/audio_file/alarm_ring.aac
+        echo "---speaker audio muted (alarm_ring.aac)---"
+    fi
+fi
+
 if [[ $(get_config DISABLE_CLOUD) == "no" ]] ; then
     (
         cd /home/app || exit 1
@@ -299,12 +335,19 @@ if [[ $HTTPD_PORT != "80" ]] ; then
     D_HTTPD_PORT=:$HTTPD_PORT
 fi
 
+# Snapshot mode (system.conf SNAPSHOT): yes = software (imggrabber),
+# hw = hardware (hwsnap, MPP VENC JPEG grab), no = disabled.
+# The flag files gate the capture binaries directly; keep them in sync.
 if [[ $(get_config SNAPSHOT) == "no" ]] ; then
     touch /tmp/snapshot.disabled
+else
+    rm -f /tmp/snapshot.disabled
 fi
 
 if [[ $(get_config SNAPSHOT_LOW) == "yes" ]] ; then
     touch /tmp/snapshot.low
+else
+    rm -f /tmp/snapshot.low
 fi
 
 RRTSP_MODEL=$MODEL_SUFFIX
@@ -483,7 +526,9 @@ fi
 # Add crontab
 # Build both entries in one write: the crontab file lives on persistent storage, so the
 # previous second rewrite clobbered a user-supplied CRONTAB with the FREE_SPACE entry
-CRONTAB=$(get_config CRONTAB)
+# A multi-line CRONTAB is stored on one line, with literal \n between lines
+# (1.5.1 and older stored a real tab there instead)
+CRONTAB=$(sed -n '/^CRONTAB=/{s/^CRONTAB=//;s/\t/\n/g;s/\\n/\n/g;s/\\t/\t/g;p;q}' $YI_HACK_PREFIX/$CONF_FILE)
 FREE_SPACE=$(get_config FREE_SPACE)
 CRONTAB_CONTENT=""
 if [ ! -z "$CRONTAB" ]; then

@@ -2,7 +2,7 @@
 
 Local control for the **Yi Home 1080p** and the other Hi3518ev200 Yi cameras that upstream yi-hack-v5 supports, without the Yi cloud. This is a security-hardened fork of [alienatedsec/yi-hack-v5](https://github.com/alienatedsec/yi-hack-v5). It adds a new web interface, replaces the old bundled programs with current, patched versions, and fixes bugs in the camera scripts.
 
-**Current release: [v1.5.1](https://github.com/Temporalwar/yi-hack-v5-updated/releases/latest)**. It is installed over the upstream 0.4.3 base on the SD card.
+**Current release: [v1.6.0](https://github.com/Temporalwar/yi-hack-v5-updated/releases/latest)**. It is installed over the upstream 0.4.5 base on the SD card.
 
 ![Overview page](docs/images/overview.png)
 
@@ -27,7 +27,7 @@ Screenshots come from an emulated camera with a sample image.
 
 You need a FAT32 MicroSD card.
 
-1. **Install the base.** Set up the card with the upstream **[yi-hack-v5 0.4.3 release](https://github.com/alienatedsec/yi-hack-v5/releases/tag/0.4.3)**, following the upstream instructions, and check that the camera starts with it. Older bases are not supported.
+1. **Install the base.** Set up the card with the upstream **[yi-hack-v5 0.4.5 release](https://github.com/alienatedsec/yi-hack-v5/releases/tag/0.4.5)**, following the upstream instructions, and check that the camera starts with it. Older bases are not supported.
 2. **Download** `yi-hack-v5-updated.tar.gz` from the **[latest release](https://github.com/Temporalwar/yi-hack-v5-updated/releases/latest)**.
 3. **Extract it to the top of the card.** The archive holds one `yi-hack-v5` folder, which merges with the one already there. Your settings are not overwritten.
    ```bash
@@ -42,6 +42,7 @@ A rolling build tagged `latest` is rebuilt on every push to `master`. Use it onl
 
 ### Upgrading from an earlier version
 
+* **From v1.5.1 or older, update the base first.** v1.6.0 needs the upstream 0.4.5 base: the fast snapshot mode and the Yi app update block use programs that only 0.4.5 has. Install 0.4.5 from the Maintenance page or by the upstream instructions, check that the camera starts, then extract this package over it. Your settings are kept.
 * **Up to v1.4.0**, the archive unpacked one level too high and the camera ignored it. Delete the leftover `script`, `www`, `etc` and `output` folders from the top of the card.
 * **If SSH was ever used**, delete `yi-hack-v5/etc/dropbear/dropbear_ecdsa_host_key` once. The camera makes a new key at startup, and your SSH client will warn once that the key changed. The old key may be exposed by CVE-2026-146431.
 * **NVRs and Home Assistant:** `cgi-bin/snapshot.sh` answers **409 Conflict** when snapshots are turned off. Before, it sent an empty image with a success code.
@@ -63,12 +64,14 @@ The pages the camera serves are maintained in this repository under `web/` and r
 * Works on phones, by keyboard and with screen readers.
 * The Wi-Fi page shows each network's band (2.4 GHz or 5 GHz) and signal, and warns when a network has no 2.4 GHz. These cameras have 2.4 GHz radios.
 * When there is no image, the page says why: camera switched off, snapshots turned off, or a restart still needed.
+* The System page has the three settings that upstream 0.4.5 added: fast (hardware) snapshots, blocking firmware updates started from the Yi app, and muting the alarm siren.
+* The Proxy page shows the servers that are saved. Before, the box was always empty.
 * Network names are always shown as plain text. The upstream pages inserted them as HTML, so a nearby network's name could run code in the browser.
 * Saving is turned off when the current settings could not be read, so a failed load can no longer overwrite them with blanks.
 * Deleting a single clip works again, and every delete asks first.
 * The upstream firmware buttons say that they replace this package.
 
-`web/build.sh` joins and compresses the files; `package.sh` runs it. jQuery and the icons come from the 0.4.3 base install.
+`web/build.sh` joins and compresses the files; `package.sh` runs it. jQuery and the icons come from the 0.4.5 base install.
 
 ---
 
@@ -81,7 +84,7 @@ All bundled binaries are cross-compiled for `arm-hisiv300-linux` (ARMv5te, uClib
 | **OpenSSL** | **3.5.10 (LTS)** | Replaces EOL 1.1.x. Moved from the 3.3.x branch (upstream support ended April 2026) to the 3.5 LTS branch, supported until April 2030. Includes the 3.5.7 fixes (CVE-2026-45447, a High-severity use-after-free in `PKCS7_verify()`; CVE-2026-34182, CVE-2026-34183, CVE-2026-42764), the 3.5.8 fixes (three Moderate), a High-severity fix in 3.5.9 (CVE-2026-84782), and the Low-severity fixes in 3.5.10. |
 | **curl** | **8.24.0** | Replaces the base install's 7.86 development snapshot. 8.24.0 (9 December 2026) fixes a group of Low-severity CVEs present in 8.23.0. |
 | **dropbear** | **2026.95** | Replaces 2018.76. 2026.95 (9 December 2026) fixes CVE-2026-146431: a timing leak in ECDSA signing that can expose the private host key, with only about 1,300 to 2,000 signatures needed on 32-bit devices for P-256 keys. Also includes CVE-2025-14282 and the later 2026.x fixes. |
-| **jq** | **1.8.2** | Replaces 1.6, which parses every settings save. Fixes the 2026 jq CVEs, including CVE-2026-54679 (buffer overrun on 32-bit systems, fixed only in 1.8.2). |
+| **jq** | **1.8.2** | Parses every settings save. Fixes the 2026 jq CVEs, including CVE-2026-54679 (buffer overrun on 32-bit systems, fixed only in 1.8.2). Built with its bundled regex library since v1.6.0, like the upstream 0.4.5 build. |
 | **mosquitto** | **2.0.23** | Client library, `mosquitto_pub` and `mosquitto_sub`; replaces 1.5.8. Fixes CVE-2024-10525 (a malicious broker could corrupt client memory; affects 1.3.2 to 2.0.18, so the 1.6.15 used before was affected). Built without TLS, because nothing on the camera can turn it on. |
 | **pure-ftpd** | **1.0.55** | Current stable release. |
 | **libfuse3** | **3.16.2** | Not used by any program on the camera at present. The 2026 libfuse CVEs (CVE-2026-33150, CVE-2026-33179) affect only 3.18.0 and 3.18.1. |
@@ -93,6 +96,26 @@ All bundled binaries are cross-compiled for `arm-hisiv300-linux` (ARMv5te, uClib
 ---
 
 ## What's fixed
+
+### Synced with upstream 0.4.5 (v1.6.0)
+
+The scripts, CGI files and default settings now track upstream `alienatedsec/yi-hack-v5` **0.4.5**, with this fork's fixes kept on top. From upstream:
+
+* **Fast snapshots** — `SNAPSHOT=hw` takes a ready-made JPEG from the video chip (`hwsnap`) in under a second. `SNAPSHOT=yes` keeps the older software method.
+* **Block Yi app updates** (`BLOCK_YI_OTA`) — a firmware update started from the Yi app can no longer overwrite the hack. Blocked attempts are logged in `upgrade_blocked.log` on the card.
+* **Alarm siren mute** (`SPEAKER_AUDIO=no`).
+* **DNS after an upgrade** — `default.script` is refreshed on the camera and `resolv.conf` is mirrored to `/etc`, so time sync by host name works.
+* **RTSP watchdog** — also restarts the stream when the clock jumps shortly after startup (time sync).
+* **Firmware updater** — logs to `fw_upgrade.log` on the card and gives up on a stalled download after 30 seconds.
+* **Settings save** — one pass over the file, and keys missing from an older settings file are added.
+
+Fixed here on top of upstream 0.4.5 (`set_configs.sh`, `get_configs.sh`, `system.sh`):
+
+* **Proxy save damaged `proxychains.conf`.** Saving the Proxy page added `=` to the end of every line and put all servers on one line. Now the file is the template plus one server per line.
+* **A second scheduled command was lost.** A two-line entry under Scheduled commands was split into a stray line in `system.conf`, and only the first line came back. It is now kept on one line and written to the crontab as separate lines. Entries saved by v1.5.1 and older are read correctly too.
+* **A save could blank the settings file** if `jq` had no regex support, as in this fork's earlier builds. The save script no longer needs regex, and never rewrites the file when it got no settings.
+* **Values with `=` or `\`** (an MQTT password, for example) were read back wrongly or broke the page. They now survive a round trip.
+* **Snapshot answers** — `snapshot.sh` keeps this fork's distinct answers: 503 when the camera is switched off, 409 when snapshots are off or waiting for a restart. Upstream answers 503 for the first two and an empty image for the third.
 
 ### Package and build fixes in v1.5.1
 
@@ -121,9 +144,9 @@ Shell and CGI bug fixes carried in this fork (see the [release notes](https://gi
 * **MQTT links schedule** — `mqtt_advertise/startup.sh` scheduled `mqtt_adv_link.sh`, which does not exist. It now schedules `mqtt_adv_links.sh`.
 * **Firmware updater** — `fw_upgrade.sh` ignores a proxy set by the visitor (CVE-2026-157324 in BusyBox httpd).
 
-### Synced with upstream 0.4.3
+### From upstream 0.4.3
 
-As of v1.4.0 the scripts, CGI files and default configs track upstream `alienatedsec/yi-hack-v5` **0.4.3**, with this fork's hardening re-applied on top. Notable upstream fixes now included:
+v1.4.0 first synced the scripts, CGI files and default configs with upstream **0.4.3**. Notable upstream fixes from that release:
 
 * **Boot-time `/lib` symlinks** (`system.sh`) — `libpthread`, `librt` and `libdl` are linked into `/lib` on every boot, so `ipc_cmd` works from dropbear shells, cron and CGI. Without them every web-UI setting button silently did nothing.
 * **RTSP watchdog** (`wd_rtsp.sh`) — reads process, socket and CPU state from `/proc` instead of `top`/`netstat`.
@@ -132,7 +155,7 @@ As of v1.4.0 the scripts, CGI files and default configs track upstream `alienate
 * **ONVIF** — stable, configurable ONVIF/WS-Discovery UID (`ONVIF_UID`).
 * **Web UI backend** — camera settings persist to `camera.conf` (`camera_settings.sh`); firmware package upload and install (`fw_upgrade.sh`, `upload.sh`) with a baseline-version check.
 
-> **These scripts expect the 0.4.3 base install.** Several of the fixes above call binaries that ship in the base package (`ipc_cmd`, `mqttv4`, `wsd_simple_server`, `rRTSPServer`). Install the upstream 0.4.3 baseline first (Deploy step 1), then extract this package over it.
+> **These scripts expect the 0.4.5 base install.** Several of the fixes above call binaries that ship in the base package (`ipc_cmd`, `mqttv4`, `wsd_simple_server`, `rRTSPServer`, `hwsnap`). Install the upstream 0.4.5 baseline first (Deploy step 1), then extract this package over it.
 
 ### Default settings
 

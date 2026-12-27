@@ -24,18 +24,33 @@ fi
 
 printf "{\n"
 
+TAB=$(printf '\t')
 while read -r LINE ; do
     case $LINE in
         \#*) continue ;;         # Skip comments
-        *=*) KEY=${LINE%=*}      # Get key before first "="
+        *=*) KEY=${LINE%%=*}     # Get key before first "=" (the value may hold "=" too)
              VALUE=${LINE#*=}    # Get value after first "="
-             printf "\"%s\":\"%s\",\n" "$KEY" "${VALUE//\"/\\\"}" ;;  # Escape double quotes in value
+             # Escape backslashes and double quotes for JSON. The literals \n and
+             # \t stay as they are: set_configs.sh stores line breaks that way.
+             VALUE=${VALUE//\\/\\\\}
+             VALUE=${VALUE//\\\\n/\\n}
+             VALUE=${VALUE//\\\\t/\\t}
+             # 1.5.1 and older stored a line break as a real tab
+             VALUE=${VALUE//$TAB/\\n}
+             printf "\"%s\":\"%s\",\n" "$KEY" "${VALUE//\"/\\\"}" ;;
     esac
 done < "$CONF_FILE"
 
 if [ "$CONF_TYPE" = "system" ] ; then
     HOSTNAME=$(cat "$YI_HACK_PREFIX/etc/hostname")
     printf "\"%s\":\"%s\",\n" "HOSTNAME" "${HOSTNAME//\"/\\\"}"  # Escape double quotes in hostname
+fi
+
+if [ "$CONF_TYPE" = "proxychains" ] ; then
+    # The servers are the lines after [ProxyList]; the page shows them
+    # separated by semicolons, the way set_configs.sh takes them.
+    SERVERS=$(awk 'f && !/^[ \t]*#/ && NF { gsub(/[\\"]/, ""); printf "%s%s", s, $0; s = ";" } /^\[ProxyList\]/ { f = 1 }' "$CONF_FILE")
+    printf "\"%s\":\"%s\",\n" "PROXYCHAINS_SERVERS" "$SERVERS"
 fi
 
 if [ "$CONF_TYPE" = "camera" ] ; then

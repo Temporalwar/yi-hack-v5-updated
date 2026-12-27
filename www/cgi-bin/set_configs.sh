@@ -1,16 +1,28 @@
 #!/bin/sh
 
-# 1.1.0
+# 1.6.0 (based on upstream 0.4.5)
+#
+# Save Web UI configuration (system.conf / camera.conf / mqttv4.conf).
+#
+# The previous version ran several sed forks per key plus a sed -i
+# temp-file write to the SD card for every key (~0.8 s per key, ~40 s
+# for a full 50-key Configurations save), so the browser gave up
+# before the script finished. This version builds one KEY<TAB>VALUE
+# list and rewrites the config file in a single awk pass, then one
+# rename. Keys missing from the file are appended instead of silently
+# dropped.
+#
+# Changes from upstream 0.4.5:
+# - A value is always stored on one line. Line breaks are kept as a literal
+#   \n, which get_configs.sh hands back to the page and system.sh expands
+#   for the crontab. Upstream wrote the second line as a stray line.
+# - A save with no generic keys (the Proxy page) leaves the file as it is.
+#   Upstream's awk pass took the config file for the key list and rewrote
+#   every line with a trailing "=".
+# - No jq regex functions, so a jq built without oniguruma still works.
+# - Keys must be plain names (letters, digits, underscore).
 
 YI_HACK_PREFIX="/tmp/sd/yi-hack-v5"
-
-sedencode(){
-#  echo -e "$(sed 's/\\/\\\\\\/g;s/\&/\\\&/g;s/\//\\\//g;')"
-  echo "$(sed 's/\\/\\\\/g;s/\&/\\\&/g;s/\//\\\//g;')"
-}
-removedoublequotes(){
-  echo "$(sed 's/^"//g;s/"$//g')"
-}
 
 validateDT()
 {
@@ -51,7 +63,7 @@ get_conf_type()
 if ! validateQueryString "$QUERY_STRING"; then
     printf "Content-type: application/json\r\n\r\n"
     printf "{\n"
-    printf "\"%s\":\"%s\"\\n" "error" "true"
+    printf "\"%s\":\"%s\"\n" "error" "true"
     printf "}"
     exit
 fi
@@ -65,71 +77,125 @@ else
     CONF_FILE="$YI_HACK_PREFIX/etc/$CONF_TYPE.conf"
 fi
 
+if [ -z "$CONF_TYPE" ] || [ ! -f "$CONF_FILE" ]; then
+    printf "Content-type: application/json\r\n\r\n"
+    printf "{\n"
+    printf "\"%s\":\"%s\"\n" "error" "true"
+    printf "}"
+    exit
+fi
+
 read -r POST_DATA
 # Validate json
 VALID=$(echo "$POST_DATA" | jq -e . >/dev/null 2>&1; echo $?)
 if [ "$VALID" != "0" ]; then
     printf "Content-type: application/json\r\n\r\n"
     printf "{\n"
-    printf "\"%s\":\"%s\"\\n" "error" "true"
+    printf "\"%s\":\"%s\"\n" "error" "true"
     printf "}"
     exit
 fi
-# Change temporarily \n with \t (2 bytes)
-POST_DATA="${POST_DATA//\\n/\\t}"
-IFS=$(echo -en "\n\b")
-ROWS=$(echo "$POST_DATA" | jq -r '. | keys[] as $k | "\($k)=\(.[$k])"')
-for ROW in $ROWS; do
-    ROW=$(echo "$ROW" | removedoublequotes)
-    KEY=$(echo $ROW | cut -d'=' -f1)
-    # Change back tab with \n
-    VALUE=$(echo $ROW | cut -d'=' -f2)
-    if [ "$KEY" == "HOSTNAME" ] ; then
-        if [ -z $VALUE ] ; then
-            # Use 2 last MAC address numbers to set a different hostname
-            MAC=$(cat /sys/class/net/wlan0/address|cut -d ':' -f 5,6|sed 's/://g')
-            if [ "$MAC" != "" ]; then
-                hostname yi-$MAC
-            else
-                hostname yi-hack-v5
-            fi
-            hostname > $YI_HACK_PREFIX/etc/hostname
+
+# Special cases that mutate live state or the whole file, handled before
+# the generic pass. Their keys are dropped from the pairs list below.
+HOSTNAME_VAL=$(echo "$POST_DATA" | jq -r '.HOSTNAME // empty')
+if echo "$POST_DATA" | jq -e 'has("HOSTNAME")' >/dev/null 2>&1; then
+    if [ -z "$HOSTNAME_VAL" ]; then
+        MAC=$(cat /sys/class/net/wlan0/address|cut -d ':' -f 5,6|sed 's/://g')
+        if [ "$MAC" != "" ]; then
+            hostname yi-$MAC
         else
-            hostname $VALUE
-            echo "$VALUE" > $YI_HACK_PREFIX/etc/hostname
+            hostname yi-hack-v5
         fi
-    elif [ "$KEY" == "MOTION_IMAGE_DELAY" ] ; then
-        if validateNumber "$VALUE"; then
-            VALUE=$(echo $VALUE | sed 's/,/./g')
-            VAR=$(awk 'BEGIN{ print "'$VALUE'"<="'5.0'" }')
-            if [ "$VAR" == "1" ]; then
-                sed -i "s/^\(${KEY}\s*=\s*\).*$/\1${VALUE}/" $CONF_FILE
-            fi
-        fi
-    elif [ "$KEY" == "PROXYCHAINS_SERVERS" ] ; then
-        VALUE=$(echo $VALUE | sed 's/^\"//g')
-        VALUE=$(echo $VALUE | sed 's/\"$//g')
-        VALUE=$(echo $VALUE | sed 's/;/\\n/g')
-        cat $CONF_FILE.template > $CONF_FILE
-        echo -e $VALUE >> $CONF_FILE
-    elif [ "$KEY" == "TIMELAPSE_DT" ] ; then
-        if validateDT "$VALUE"; then
-            sed -i "s/^\(${KEY}\s*=\s*\).*$/\1${VALUE}/" $CONF_FILE
-        fi
-	else
-        if [ "$KEY" == "TIMEZONE" ] ; then
-            echo $VALUE > /etc/TZ
-        fi
-        VALUE=$(echo "$VALUE" | sedencode)
-        sed -i "s/^\(${KEY}[[:blank:]]*=[[:blank:]]*\).*$/\1${VALUE}/" $CONF_FILE
+        hostname > $YI_HACK_PREFIX/etc/hostname
+    else
+        hostname "$HOSTNAME_VAL"
+        echo "$HOSTNAME_VAL" > $YI_HACK_PREFIX/etc/hostname
     fi
+fi
 
-done
+PROXYCHAINS_VAL=$(echo "$POST_DATA" | jq -r '.PROXYCHAINS_SERVERS // empty')
+if [ -n "$PROXYCHAINS_VAL" ] && [ "$PROXYCHAINS_VAL" != "null" ]; then
+    # One server per line; the page separates them with semicolons
+    cat $CONF_FILE.template > $CONF_FILE
+    echo "$PROXYCHAINS_VAL" | tr ';' '\n' >> $CONF_FILE
+fi
 
-# Yeah, it's pretty ugly.
+# One KEY<TAB>VALUE line per key. Line breaks and tabs inside values become
+# the two-character literals \n and \t, so every value stays on one line.
+PAIRS=/tmp/set_configs.$$.pairs
+echo "$POST_DATA" | jq -r '. | to_entries[] | select(.key != "HOSTNAME" and .key != "PROXYCHAINS_SERVERS") | "\(.key)\t\(.value | tostring | split("\r") | join("") | split("\n") | join("\\n") | split("\t") | join("\\t"))"' > "$PAIRS"
+
+# MOTION_IMAGE_DELAY (mqttv4.conf) keeps its validation: numeric, <= 5.0,
+# comma decimal separator accepted.
+MID_VAL=$(awk 'BEGIN{FS="\t"} $1 == "MOTION_IMAGE_DELAY" {print $2; exit}' "$PAIRS")
+if [ -n "$MID_VAL" ]; then
+    MID_OK=$(awk -v v="$MID_VAL" 'BEGIN{ gsub(/,/, ".", v); if (v+0 == v && v <= 5.0) print "ok" }')
+    if [ "$MID_OK" != "ok" ]; then
+        grep -v '^MOTION_IMAGE_DELAY' "$PAIRS" > "$PAIRS.tmp" || true
+        mv "$PAIRS.tmp" "$PAIRS"
+    else
+        MID_NORM=$(echo "$MID_VAL" | sed 's/,/./g')
+        sed -i "s/^MOTION_IMAGE_DELAY\t.*\$/MOTION_IMAGE_DELAY\t$MID_NORM/" "$PAIRS"
+    fi
+fi
+
+# TIMELAPSE_DT keeps its validation: drop the key if the value is bogus.
+DT_VAL=$(awk 'BEGIN{FS="\t"} $1 == "TIMELAPSE_DT" {print $2; exit}' "$PAIRS")
+if [ -n "$DT_VAL" ] && ! validateDT "$DT_VAL"; then
+    grep -v '^TIMELAPSE_DT' "$PAIRS" > "$PAIRS.tmp" || true
+        mv "$PAIRS.tmp" "$PAIRS"
+fi
+
+TMPF="$CONF_FILE.tmp.$$"
+awk -v pairs="$PAIRS" 'BEGIN{FS="\t"}
+    FILENAME == pairs {
+        # KEY<TAB>VALUE; the value may itself hold "=" but never a tab
+        if ($1 ~ /^[A-Za-z0-9_]+$/ && !($1 in val)) {
+            val[$1] = substr($0, length($1) + 2)
+            order[++n] = $1
+        }
+        next
+    }
+    {
+        line = $0
+        if (match(line, /^[^#=]+=/)) {
+            k = substr(line, 1, RSTART + RLENGTH - 2)
+            gsub(/ /, "", k)
+            if (k in seen) next
+            seen[k] = 1
+            if (k in val) {
+                print k "=" val[k]
+                done[k] = 1
+                next
+            }
+        }
+        print line
+    }
+    END {
+        for (i = 1; i <= n; i++)
+            if (!(order[i] in done))
+                print order[i] "=" val[order[i]]
+    }' "$PAIRS" "$CONF_FILE" > "$TMPF"
+if [ $? -ne 0 ] || [ ! -s "$TMPF" ]; then
+    rm -f "$PAIRS" "$TMPF"
+    printf "Content-type: application/json\r\n\r\n"
+    printf "{\n"
+    printf "\"%s\":\"%s\"\n" "error" "true"
+    printf "}"
+    exit
+fi
+
+# TIMEZONE also lives in /etc/TZ
+TZ_VAL=$(awk 'BEGIN{FS="\t"} $1 == "TIMEZONE" {print $2; exit}' "$PAIRS")
+if [ -n "$TZ_VAL" ]; then
+    echo "$TZ_VAL" > /etc/TZ
+fi
+
+rm -f "$PAIRS"
+mv "$TMPF" "$CONF_FILE"
 
 printf "Content-type: application/json\r\n\r\n"
-
 printf "{\n"
-printf "\"%s\":\"%s\"\\n" "error" "false"
+printf "\"%s\":\"%s\"\n" "error" "false"
 printf "}"

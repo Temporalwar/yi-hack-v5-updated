@@ -116,8 +116,9 @@ APP.ui = (function ($) {
     }
 
     // Loads one snapshot into an <img>. The camera answers in base64.
+    // Standard (software) snapshots take about 20 seconds at full resolution.
     function snapshot(img, query) {
-        return $.ajax({ url: 'cgi-bin/snapshot.sh?' + query + '&base64=yes', dataType: 'text', cache: false, timeout: 30000 })
+        return $.ajax({ url: 'cgi-bin/snapshot.sh?' + query + '&base64=yes', dataType: 'text', cache: false, timeout: 45000 })
             .then(function (data) {
                 var clean = String(data).replace(/\s+/g, '');
                 if (!clean) return $.Deferred().reject();

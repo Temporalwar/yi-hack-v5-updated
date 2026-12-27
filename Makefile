@@ -136,12 +136,13 @@ $(STAGING_SBIN)/dropbear:
 JQ_SRC := $(BUILD_DIR)/jq-$(JQ_VER)
 jq: $(STAGING_BIN)/jq
 
-# Without oniguruma: no script here uses jq's regex functions.
+# With the bundled oniguruma: upstream scripts use jq's regex functions
+# (gsub in set_configs.sh since 0.4.5), and upstream's own jq has them.
 $(STAGING_BIN)/jq:
 	@if [ ! -f $(DOWNLOAD_DIR)/jq-$(JQ_VER).tar.gz ]; then echo " DL jq-$(JQ_VER).tar.gz"; wget -q --show-progress -P $(DOWNLOAD_DIR) $(JQ_URL); fi
 	@if [ ! -d $(JQ_SRC) ]; then tar -xzf $(DOWNLOAD_DIR)/jq-$(JQ_VER).tar.gz -C $(BUILD_DIR); fi
 	@echo " CFG jq-$(JQ_VER)"
-	cd $(JQ_SRC) && CC="$(CC)" AR="$(AR)" RANLIB="$(RANLIB)" CFLAGS="$(COMMON_CFLAGS)" LDFLAGS="$(COMMON_LDFLAGS)" ./configure --host=$(HOST_TRIPLE) --prefix=$(STAGING_DIR) --without-oniguruma --disable-docs --disable-maintainer-mode --disable-shared --enable-static
+	cd $(JQ_SRC) && CC="$(CC)" AR="$(AR)" RANLIB="$(RANLIB)" CFLAGS="$(COMMON_CFLAGS)" LDFLAGS="$(COMMON_LDFLAGS)" ./configure --host=$(HOST_TRIPLE) --prefix=$(STAGING_DIR) --with-oniguruma=builtin --disable-docs --disable-maintainer-mode --disable-shared --enable-static
 	@echo " BUILD jq-$(JQ_VER)"
 	$(MAKE) -C $(JQ_SRC) -j$(shell nproc)
 	$(MAKE) -C $(JQ_SRC) install
